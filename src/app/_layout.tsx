@@ -20,17 +20,17 @@ export default function RootLayout(): JSX.Element {
 
   const defaultM = width / 422;
   const multiplier =
-    width <= 422 && width > 350
-      ? defaultM
-      : width <= 350 && width > 310
-        ? 0.95 * defaultM
-        : width <= 310 && width > 275
-          ? 0.9 * defaultM
-          : width <= 275 && width > 250
-            ? 0.85 * defaultM
-            : width <= 250
-              ? 0.8 * defaultM
-              : 1;
+    width === 0 || width > 422
+      ? 1
+      : width > 350
+        ? defaultM
+        : width > 310
+          ? 0.95 * defaultM
+          : width > 275
+            ? 0.9 * defaultM
+            : width > 250
+              ? 0.85 * defaultM
+              : 0.8 * defaultM;
   return (
     <ThemeContextProvider>
       <GestureHandlerRootView style={{ flex: 1 }}>

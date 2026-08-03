@@ -11,6 +11,7 @@
     "lint": "eslint . && node --stack-size=4000 ./node_modules/typescript/bin/tsc --noemit",
     "lint:fix": "eslint . --fix",
     "build:web": "expo export -p web --output-dir web-build",
+    "build:web:hostgator": "EXPO_BASE_URL=/artepublica expo export -p web --output-dir web-build",
     "build:android": "eas build --profile production --platform android",
     "build:dev-android": "eas build --profile development --platform android",
     "build:dev-ios": "eas build --profile development --platform ios",

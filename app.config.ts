@@ -4,6 +4,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: config.name ?? 'arte-publica-permanente',
   slug: config.slug ?? 'arte-publica-permanente',
+  // Empty by default (Vercel serves at the domain root). Set EXPO_BASE_URL=/artepublica
+  // for the HostGator build, where the app is served from the /artepublica/ subpath.
+  experiments: {
+    ...config.experiments,
+    baseUrl: process.env.EXPO_BASE_URL ?? '',
+  },
   extra: {
     ...config.extra,
     googleMapsAPI: process.env.GOOGLE_MAPS_API_WEB || '',
