@@ -2,6 +2,7 @@
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "module": "esnext",
+    "types":["node"],
     "strict": true,
     "paths": {
       "@contributors": [

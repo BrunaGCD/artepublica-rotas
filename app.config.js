@@ -1,6 +1,5 @@
-import { ConfigContext, ExpoConfig } from '@expo/config';
-
-export default ({ config }: ConfigContext): ExpoConfig => ({
+/** @param {{ config: import('@expo/config').ExpoConfig }} args */
+module.exports = ({ config }) => ({
   ...config,
   name: config.name ?? 'arte-publica-permanente',
   slug: config.slug ?? 'arte-publica-permanente',
