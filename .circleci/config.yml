@@ -9,7 +9,7 @@ jobs:
     steps:
       - checkout
       - node/install:
-          node-version: '26.3.0'
+          node-version: '26.7.0'
       - run: sudo npm install -g npm@latest
       - node/install-packages:
           pkg-manager: npm
@@ -23,7 +23,7 @@ jobs:
     steps:
       - checkout
       - node/install:
-          node-version: '26.3.0'
+          node-version: '26.7.0'
       - run: sudo npm install -g npm@latest
       - run: sudo npm install -g vercel@latest
       - run:
@@ -34,7 +34,7 @@ jobs:
     steps:
       - checkout
       - node/install:
-          node-version: '26.3.0'
+          node-version: '26.7.0'
       - run: sudo npm install -g npm@latest
       - run: sudo npm install -g vercel@latest
       - run:
@@ -45,7 +45,7 @@ jobs:
     steps:
       - checkout
       - node/install:
-          node-version: '26.3.0'
+          node-version: '26.7.0'
       - run: sudo npm install -g npm@latest
       - run: sudo npm install -g vercel@latest
       - run:
