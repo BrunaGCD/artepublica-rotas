@@ -8,3 +8,5 @@ export * from './heritage-per-decade';
 export * from './heritages';
 export * from './mayor-term';
 export * from './mayors';
+export * from './route-assembly';
+export * from './route-use';

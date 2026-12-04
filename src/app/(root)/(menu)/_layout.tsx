@@ -90,6 +90,26 @@ function Layout(): JSX.Element {
           headerLeft: () => <HeaderLeft navigation={navigation} />,
         })}
       />
+      <Drawer.Screen
+        name='routes'
+        options={({ navigation }) => ({
+          title: 'Roteiros-Usar',
+          headerShown: true,
+          headerTitleAlign: width > 750 ? 'center' : 'left',
+          headerTitle: () => <HeaderTitle />,
+          headerLeft: () => <HeaderLeft navigation={navigation} />,
+        })}
+      />
+      <Drawer.Screen
+        name='route-assembly'
+        options={({ navigation }) => ({
+          title: 'Roteiros-Montar',
+          headerShown: true,
+          headerTitleAlign: width > 750 ? 'center' : 'left',
+          headerTitle: () => <HeaderTitle />,
+          headerLeft: () => <HeaderLeft navigation={navigation} />,
+        })}
+      />
     </Drawer>
   );
 }
