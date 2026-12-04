@@ -78,6 +78,7 @@ function MyMapComponent({
             lat: parseFloat(marker.position.latitude),
             lng: parseFloat(marker.position.longitude),
           },
+          title: marker.heritage.Title ?? `Obra ${marker.heritage.ID}`, // nome da obra para o leitor de tela e o mouse
           content: createPinContent(marker.color ?? magenta),
           gmpClickable: true,
         });

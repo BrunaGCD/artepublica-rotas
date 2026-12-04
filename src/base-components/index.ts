@@ -1,6 +1,7 @@
 export * from './button';
 export * from './chart';
 export * from './map';
+export * from './route-map';
 export * from './modal';
 export * from './table';
 export * from './text';
