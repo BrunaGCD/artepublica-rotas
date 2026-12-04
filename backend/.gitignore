@@ -1,0 +1,5 @@
+node_modules/
+
+# chaves, senhas e configuracao local
+.env*
+!.env.example
