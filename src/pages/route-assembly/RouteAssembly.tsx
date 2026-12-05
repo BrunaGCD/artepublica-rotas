@@ -1,4 +1,4 @@
-import { JSX, useEffect, useState } from 'react';
+import { JSX, useState } from 'react';
 
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -15,6 +15,7 @@ import {
   WarningList,
 } from '@components';
 import {
+  checkAdminPassword,
   compareWithOptimizedOrder,
   createRoute,
   errorTextFor,
@@ -54,6 +55,7 @@ function simplifyText(text: string): string {
 // ====================================================================================================
 function RouteAssembly(): JSX.Element {
   const [adminPassword, setAdminPassword] = useState(''); // só na memória da página, nunca no código
+  const [passwordConfirmed, setPasswordConfirmed] = useState(false); // a montagem só aparece depois da senha certa
   const [passwordFocused, setPasswordFocused] = useState(false);
   const [nameFocused, setNameFocused] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
@@ -92,9 +94,34 @@ function RouteAssembly(): JSX.Element {
     }
   }
 
-  useEffect(() => {
-    loadArtworksAndRoutes();
-  }, []);
+  // ----------------------------------------------------------------------------------------------------
+  //                              ENTRAR E SAIR DA MONTAGEM (A SENHA)
+  // ----------------------------------------------------------------------------------------------------
+  async function enterAssembly() {
+    if (adminPassword === '') {
+      setMessage({ kind: 'error', text: 'Digite a senha de administrador.', place: 'top' });
+      return;
+    }
+    setMessage(null);
+    setLoadingText('Conferindo a senha...');
+    try {
+      if (await checkAdminPassword(adminPassword)) {
+        setPasswordConfirmed(true);
+        await loadArtworksAndRoutes(); // as obras e os roteiros só carregam depois da senha certa
+      } else {
+        setMessage({ kind: 'error', text: 'Senha incorreta.', place: 'top' });
+      }
+    } catch (error) {
+      setMessage({ kind: 'error', text: errorTextFor(error), place: 'top' });
+    }
+    setLoadingText(null);
+  }
+
+  function leaveAssembly() {
+    startNewRoute(); // limpa o roteiro aberto, a prévia e a comparação
+    setAdminPassword('');
+    setPasswordConfirmed(false);
+  }
 
   // ----------------------------------------------------------------------------------------------------
   //                    MUDANÇAS NO ROTEIRO (APAGAM A PRÉVIA E A COMPARAÇÃO ANTIGAS)
@@ -154,10 +181,6 @@ function RouteAssembly(): JSX.Element {
   //                     PEDIDOS DA MONTAGEM: PRÉVIA, COMPARAÇÃO E GUARDAR
   // ----------------------------------------------------------------------------------------------------
   async function runAssemblyRequest(place: MessagePlace, waitingText: string, request: () => Promise<void>) {
-    if (adminPassword === '') {
-      setMessage({ kind: 'error', text: 'Digite a senha de administrador antes.', place });
-      return;
-    }
     setMessage(null);
     setLoadingText(waitingText);
     try {
@@ -216,29 +239,53 @@ function RouteAssembly(): JSX.Element {
   }
 
   // ----------------------------------------------------------------------------------------------------
-  //                                            TELA
+  //                                 TELA DA SENHA (ANTES DE TUDO)
+  // ----------------------------------------------------------------------------------------------------
+  if (!passwordConfirmed) {
+    return (
+      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
+        <View style={styles.content}>
+          <Text role='heading' aria-level={1} style={styles.pageTitle}>
+            Montar roteiro
+          </Text>
+          <Text>Só a equipe da plataforma monta roteiros. Digite a senha de administrador para entrar.</Text>
+
+          <Text nativeID='admin-password-label' style={styles.label}>
+            Senha de administrador
+          </Text>
+          <TextInput
+            aria-labelledby='admin-password-label'
+            secureTextEntry
+            autoComplete='off'
+            autoFocus
+            value={adminPassword}
+            onChangeText={setAdminPassword}
+            onSubmitEditing={enterAssembly} // Enter no campo também entra
+            onFocus={() => setPasswordFocused(true)}
+            onBlur={() => setPasswordFocused(false)}
+            style={[styles.input, passwordFocused && styles.inputFocused]}
+          />
+          <ActionButton label='Entrar' onPress={enterAssembly} disabled={loadingText !== null} />
+          {loadingText && <MessageBox kind='info' text={loadingText} />}
+          {message?.place === 'top' && <MessageBox kind={message.kind} text={message.text} />}
+          <Text>A senha fica só nesta página e some ao recarregar ou ao sair.</Text>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  // ----------------------------------------------------------------------------------------------------
+  //                                 TELA DA MONTAGEM (SENHA CERTA)
   // ----------------------------------------------------------------------------------------------------
   return (
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
       <View style={styles.content}>
-        <Text role='heading' aria-level={1} style={styles.pageTitle}>
-          Montar roteiro
-        </Text>
-        <Text>Só a equipe da plataforma monta roteiros. A senha fica só nesta página e some ao recarregar.</Text>
-
-        <Text nativeID='admin-password-label' style={styles.label}>
-          Senha de administrador
-        </Text>
-        <TextInput
-          aria-labelledby='admin-password-label'
-          secureTextEntry
-          autoComplete='off'
-          value={adminPassword}
-          onChangeText={setAdminPassword}
-          onFocus={() => setPasswordFocused(true)}
-          onBlur={() => setPasswordFocused(false)}
-          style={[styles.input, passwordFocused && styles.inputFocused]}
-        />
+        <View style={styles.titleRow}>
+          <Text role='heading' aria-level={1} style={styles.pageTitle}>
+            Montar roteiro
+          </Text>
+          <ActionButton label='Sair da montagem' variant='light' onPress={leaveAssembly} />
+        </View>
         {loadError && <MessageBox kind='error' text={loadError} />}
         {message?.place === 'top' && <MessageBox kind={message.kind} text={message.text} />}
 
@@ -462,6 +509,13 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 1000,
     gap: 10,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
   },
   pageTitle: {
     fontSize: 24,

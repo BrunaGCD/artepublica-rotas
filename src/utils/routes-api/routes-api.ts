@@ -156,6 +156,19 @@ export async function requestRouteForUse(
 // ----------------------------------------------------------------------------------------------------
 //                                 MONTAGEM (SEMPRE COM A SENHA)
 // ----------------------------------------------------------------------------------------------------
+// Confere a senha antes de abrir a montagem. O backend confere a senha antes de ler o pedido, então um pedido
+// vazio volta 401 com a senha errada e 400 (dados inválidos) com a certa, sem chegar ao Google.
+export async function checkAdminPassword(adminPassword: string): Promise<boolean> {
+  try {
+    await requestRoutesApi('POST', '/assembly/manual-preview', {}, adminPassword);
+  } catch (error) {
+    if (error instanceof RoutesApiError && error.status === 401) return false;
+    if (error instanceof RoutesApiError && error.code === 'invalid_data') return true; // passou da senha
+    throw error; // backend fora do ar ou outro erro: a tela mostra a mensagem
+  }
+  return true; // não acontece com o pedido vazio, mas a senha também passou
+}
+
 export async function previewManualRoute(
   artworkIds: number[],
   travelMode: TravelMode,
