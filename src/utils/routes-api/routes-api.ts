@@ -55,12 +55,6 @@ const routesApiUrl = process.env.EXPO_PUBLIC_ROUTES_API_URL ?? ''; // por exempl
 // ----------------------------------------------------------------------------------------------------
 //                                   ERROS EM TEXTO PARA A TELA
 // ----------------------------------------------------------------------------------------------------
-const googleFailureTexts: Record<string, string> = {
-  google_error: 'O Google não conseguiu responder.',
-  google_daily_limit: 'O limite diário de pedidos ao Google acabou, e o traçado volta a funcionar amanhã.',
-  google_feature_refused: 'O Google recusou o pedido com a chave atual.',
-};
-
 export class RoutesApiError extends Error {
   status: number; // 0 quando o backend nem respondeu
   code: string;
@@ -79,10 +73,7 @@ export function errorTextFor(error: unknown): string {
   if (error.status === 401) return 'Senha incorreta.';
   if (error.status === 404) return 'Roteiro não encontrado.';
   if (error.status === 400) return error.message; // o backend já explica o dado recusado em português
-  if (error.status === 502) {
-    const reason = googleFailureTexts[error.code] ?? googleFailureTexts.google_error;
-    return `O traçado não pôde ser calculado agora. ${reason} O roteiro guardado não mudou.`;
-  }
+  if (error.status === 502) return error.message; // o backend já explica a falha do Google em português
   return 'O backend de roteiros teve um erro inesperado.';
 }
 
