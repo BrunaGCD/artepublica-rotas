@@ -1,6 +1,11 @@
 export { default as ActionButton } from './ActionButton';
 export { default as ChoiceGroup } from './ChoiceGroup';
+export { default as Collapsible } from './Collapsible';
+export { default as IconButton } from './IconButton';
 export { default as MessageBox } from './MessageBox';
+export { default as PageHeader } from './PageHeader';
 export { default as PlannedRouteDetails } from './PlannedRouteDetails';
+export { default as RouteCard } from './RouteCard';
+export { default as StepCard } from './StepCard';
 export { default as WarningList } from './WarningList';
 export * from './texts';

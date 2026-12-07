@@ -1,20 +1,32 @@
 import { JSX, useState } from 'react';
 
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
+import { Text } from '@base-components';
 import {
   ActionButton,
   artworkName,
   ChoiceGroup,
   formatDistance,
   formatDuration,
+  IconButton,
   MessageBox,
+  orderMethodHints,
+  orderMethodIcons,
+  orderMethodOptions,
+  PageHeader,
   PlannedRouteDetails,
+  RouteCard,
+  routeCardSubtitle,
+  StepCard,
+  travelModeIcons,
   travelModeNames,
   travelModeOptions,
   WarningList,
 } from '@components';
 import {
+  branco,
   checkAdminPassword,
   compareWithOptimizedOrder,
   createRoute,
@@ -27,11 +39,14 @@ import {
   PlannedRoute,
   previewManualRoute,
   previewUnorderedRoute,
+  rosa,
   RouteArtwork,
   RouteSummary,
   RouteWarning,
   TravelMode,
   updateRoute,
+  useTheme,
+  vinho,
 } from '@utils';
 
 const minimumArtworks = 2; // os mesmos limites do backend
@@ -39,11 +54,6 @@ const maximumArtworks = 25;
 const maximumSearchResults = 20; // a lista inteira tem centenas de obras, então a busca mostra só as primeiras
 
 type MessagePlace = 'top' | 'preview' | 'save'; // a mensagem aparece perto do botão que a causou
-
-const orderMethodOptions: { value: OrderMethod; label: string }[] = [
-  { value: 'manual', label: 'Manual (com ordem)' },
-  { value: 'unordered', label: 'Sem ordem' },
-];
 
 // Busca sem diferenciar maiúscula nem acento: "sao" acha "São".
 function simplifyText(text: string): string {
@@ -54,6 +64,9 @@ function simplifyText(text: string): string {
 //                                MONTAR UM ROTEIRO (COM A SENHA)
 // ====================================================================================================
 function RouteAssembly(): JSX.Element {
+  const { theme } = useTheme();
+  const inputFont = { fontFamily: theme.text.font.fontFamily }; // a mesma fonte do resto do site nos campos
+
   const [adminPassword, setAdminPassword] = useState(''); // só na memória da página, nunca no código
   const [passwordConfirmed, setPasswordConfirmed] = useState(false); // a montagem só aparece depois da senha certa
 
@@ -227,9 +240,15 @@ function RouteAssembly(): JSX.Element {
     const searchableText = simplifyText(`${artwork?.title ?? ''} ${artwork?.address ?? ''}`);
     return searchableText.includes(simplifiedSearch);
   });
-  const shownIds = matchingIds.slice(0, maximumSearchResults);
+  const isSearching = simplifiedSearch !== ''; // a lista só aparece depois que a pessoa digita
+  const shownIds = isSearching ? matchingIds.slice(0, maximumSearchResults) : [];
   const selectionIsFull = selectedIds.length >= maximumArtworks;
   const selectionIsTooSmall = selectedIds.length < minimumArtworks;
+
+  let searchCountText = `${matchingIds.length} obras para escolher`; // antes de digitar
+  if (isSearching) searchCountText = `${matchingIds.length} obras encontradas`;
+  const someAreHidden = isSearching && matchingIds.length > shownIds.length; // a busca achou mais do que cabe
+  if (someAreHidden) searchCountText += `, mostrando as ${shownIds.length} primeiras`;
 
   function nameOf(artworkId: number): string {
     return artworkName(artworksById.get(artworkId), artworkId);
@@ -240,27 +259,30 @@ function RouteAssembly(): JSX.Element {
   // ----------------------------------------------------------------------------------------------------
   if (!passwordConfirmed) {
     return (
-      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
-        <View style={styles.content}>
-          <Text style={styles.pageTitle}>Montar roteiro</Text>
-          <Text>Só a equipe da plataforma monta roteiros. Digite a senha de administrador para entrar.</Text>
-
-          <Text style={styles.label}>Senha de administrador</Text>
-          <TextInput
-            secureTextEntry
-            autoComplete='off'
-            autoFocus
-            value={adminPassword}
-            onChangeText={setAdminPassword}
-            onSubmitEditing={enterAssembly} // Enter no campo também entra
-            style={styles.input}
-          />
-          <ActionButton label='Entrar' onPress={enterAssembly} disabled={loadingText !== null} />
-          {loadingText && <MessageBox kind='info' text={loadingText} />}
-          {message?.place === 'top' && <MessageBox kind={message.kind} text={message.text} />}
-          <Text>A senha fica só nesta página e some ao recarregar ou ao sair.</Text>
-        </View>
-      </ScrollView>
+      <View style={styles.screen}>
+        <PageHeader title='Montar roteiro' />
+        <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
+          <View style={styles.gateCard}>
+            <MaterialIcons name='lock' size={40} color={magenta} />
+            <Text style={styles.gateTitle}>Só para a equipe da plataforma</Text>
+            <TextInput
+              secureTextEntry
+              autoComplete='off'
+              autoFocus
+              placeholder='Senha de administrador'
+              placeholderTextColor={vinho}
+              value={adminPassword}
+              onChangeText={setAdminPassword}
+              onSubmitEditing={enterAssembly} // Enter no campo também entra
+              style={[styles.input, inputFont]}
+            />
+            <ActionButton label='Entrar' icon='login' onPress={enterAssembly} disabled={loadingText !== null} />
+            {loadingText && <MessageBox kind='info' text={loadingText} />}
+            {message?.place === 'top' && <MessageBox kind={message.kind} text={message.text} />}
+            <Text style={styles.small}>A senha fica só nesta página e some ao recarregar ou sair.</Text>
+          </View>
+        </ScrollView>
+      </View>
     );
   }
 
@@ -268,181 +290,213 @@ function RouteAssembly(): JSX.Element {
   //                                 TELA DA MONTAGEM (SENHA CERTA)
   // ----------------------------------------------------------------------------------------------------
   return (
-    <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
-      <View style={styles.content}>
-        <View style={styles.titleRow}>
-          <Text style={styles.pageTitle}>Montar roteiro</Text>
-          <ActionButton label='Sair da montagem' variant='light' onPress={leaveAssembly} />
-        </View>
-        {loadError && <MessageBox kind='error' text={loadError} />}
-        {message?.place === 'top' && <MessageBox kind={message.kind} text={message.text} />}
+    <View style={styles.screen}>
+      <PageHeader
+        title='Montar roteiro'
+        right={<ActionButton label='Sair' icon='logout' variant='light' onPress={leaveAssembly} />}
+      />
+      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
+        <View style={styles.content}>
+          {loadError && <MessageBox kind='error' text={loadError} />}
+          {message?.place === 'top' && <MessageBox kind={message.kind} text={message.text} />}
 
-        <Text style={styles.sectionTitle}>1. Roteiro novo ou guardado</Text>
-        <View style={styles.buttonRow}>
-          <ActionButton
-            label={editingRouteId === null ? '✓ Roteiro novo' : 'Começar um roteiro novo'}
-            variant={editingRouteId === null ? 'main' : 'light'}
-            onPress={startNewRoute}
-          />
-          {savedRoutes.map((savedRoute) => {
-            const isOpen = editingRouteId === savedRoute.id;
-            return (
-              <ActionButton
-                key={savedRoute.id}
-                label={isOpen ? `✓ ${savedRoute.name}` : savedRoute.name}
-                variant={isOpen ? 'main' : 'light'}
-                onPress={() => openSavedRoute(savedRoute.id)}
+          {/* ---------------------------------- 1. O ROTEIRO ---------------------------------- */}
+          <StepCard number={1} title='Roteiro'>
+            <View style={styles.cards}>
+              <RouteCard
+                title='Novo roteiro'
+                subtitle='Começar do zero'
+                icon='add'
+                selected={editingRouteId === null}
+                onPress={startNewRoute}
               />
-            );
-          })}
-        </View>
-
-        <Text style={styles.label}>Nome do roteiro</Text>
-        <TextInput value={routeName} onChangeText={setRouteName} maxLength={200} style={styles.input} />
-
-        <Text style={styles.label}>Tipo de roteiro</Text>
-        <ChoiceGroup options={orderMethodOptions} selected={orderMethod} onChange={chooseOrderMethod} />
-        <Text>
-          {orderMethod === 'manual'
-            ? 'No manual, a ordem que você escolher é guardada.'
-            : 'No sem ordem, só o grupo de obras é guardado, e o Google calcula a ordem no uso.'}
-        </Text>
-
-        <Text style={styles.sectionTitle}>
-          {`2. Obras escolhidas (${selectedIds.length} de ${maximumArtworks}, mínimo ${minimumArtworks})`}
-        </Text>
-        {selectedIds.length === 0 && <Text>Nenhuma obra escolhida ainda. Use a busca abaixo.</Text>}
-        <View style={styles.selectedList}>
-          {selectedIds.map((artworkId, index) => {
-            const artwork = artworksById.get(artworkId);
-            const blockedText = artwork && !artwork.routeEligible ? ` (bloqueada: ${artwork.blockReasons})` : '';
-            const name = nameOf(artworkId);
-            return (
-              <View key={artworkId} style={styles.selectedItem}>
-                <Text style={styles.selectedName}>
-                  {`${orderMethod === 'manual' ? `${index + 1}.` : '•'} ${name}${blockedText}`}
-                </Text>
-                <View style={styles.buttonRow}>
-                  {orderMethod === 'manual' && (
-                    <>
-                      <ActionButton
-                        label='Subir'
-                        variant='light'
-                        disabled={index === 0}
-                        onPress={() => moveArtwork(index, -1)}
-                      />
-                      <ActionButton
-                        label='Descer'
-                        variant='light'
-                        disabled={index === selectedIds.length - 1}
-                        onPress={() => moveArtwork(index, 1)}
-                      />
-                    </>
-                  )}
-                  <ActionButton label='Tirar' variant='light' onPress={() => removeArtwork(artworkId)} />
-                </View>
-              </View>
-            );
-          })}
-        </View>
-
-        <Text style={styles.label}>Buscar obra pelo nome ou endereço</Text>
-        <TextInput value={searchText} onChangeText={setSearchText} style={styles.input} />
-        <Text>
-          {`${matchingIds.length} obras encontradas${matchingIds.length > shownIds.length ? `, mostrando as ${shownIds.length} primeiras` : ''}.`}
-        </Text>
-        {selectionIsFull && <MessageBox kind='info' text={`O roteiro já tem ${maximumArtworks} obras, o máximo.`} />}
-        <View style={styles.searchList}>
-          {shownIds.map((artworkId) => {
-            const artwork = artworksById.get(artworkId);
-            const name = nameOf(artworkId);
-            return (
-              <View key={artworkId} style={styles.searchItem}>
-                <ActionButton
-                  label='Adicionar'
-                  variant='light'
-                  disabled={selectionIsFull}
-                  onPress={() => addArtwork(artworkId)}
+              {savedRoutes.map((savedRoute) => (
+                <RouteCard
+                  key={savedRoute.id}
+                  title={savedRoute.name}
+                  subtitle={routeCardSubtitle(savedRoute.artworkCount, savedRoute.orderMethod)}
+                  icon={orderMethodIcons[savedRoute.orderMethod]}
+                  selected={editingRouteId === savedRoute.id}
+                  onPress={() => openSavedRoute(savedRoute.id)}
                 />
-                <Text style={styles.searchName}>{`${name}${artwork?.address ? `, ${artwork.address}` : ''}`}</Text>
-              </View>
-            );
-          })}
-        </View>
-
-        <Text style={styles.sectionTitle}>3. Prévia do traçado</Text>
-        <ChoiceGroup
-          options={travelModeOptions}
-          selected={previewTravelMode}
-          onChange={(travelMode) => {
-            setPreviewTravelMode(travelMode);
-            setPreview(null);
-          }}
-        />
-        <View style={styles.buttonRow}>
-          <ActionButton
-            label='Ver traçado'
-            onPress={requestPreview}
-            disabled={selectionIsTooSmall || loadingText !== null}
-          />
-          {orderMethod === 'manual' && (
-            <ActionButton
-              label='Comparar com a ordem otimizada'
-              variant='light'
-              onPress={requestComparison}
-              disabled={selectionIsTooSmall || loadingText !== null}
+              ))}
+            </View>
+            <TextInput
+              placeholder='Nome do roteiro'
+              placeholderTextColor={vinho}
+              value={routeName}
+              onChangeText={setRouteName}
+              maxLength={200}
+              style={[styles.input, inputFont]}
             />
-          )}
-        </View>
-        {selectionIsTooSmall && <Text>{`Escolha pelo menos ${minimumArtworks} obras para ver o traçado.`}</Text>}
+            <ChoiceGroup options={orderMethodOptions} selected={orderMethod} onChange={chooseOrderMethod} />
+            <Text style={styles.small}>{orderMethodHints[orderMethod]}</Text>
+          </StepCard>
 
-        {loadingText && <MessageBox kind='info' text={loadingText} />}
-        {message?.place === 'preview' && <MessageBox kind={message.kind} text={message.text} />}
-
-        {preview && (
-          <PlannedRouteDetails
-            plannedRoute={preview.plannedRoute}
-            warnings={preview.warnings}
-            artworksById={artworksById}
-          />
-        )}
-
-        {comparison && orderMethod === 'manual' && (
-          <View style={styles.comparison}>
-            <Text style={styles.subsectionTitle}>Ordem otimizada pelo Google, com as mesmas obras</Text>
-            <WarningList warnings={comparison.warnings} artworksById={artworksById} />
-            <View style={styles.comparisonColumns}>
-              {travelModeOptions.map(({ value: travelMode }) => {
-                const optimized = comparison.optimizedOrders[travelMode];
+          {/* ---------------------------------- 2. AS OBRAS ---------------------------------- */}
+          <StepCard number={2} title={`Obras (${selectedIds.length} de ${maximumArtworks})`}>
+            {selectedIds.length === 0 && <Text style={styles.small}>Nenhuma obra ainda. Busque abaixo.</Text>}
+            <View>
+              {selectedIds.map((artworkId, index) => {
+                const artwork = artworksById.get(artworkId);
+                const isBlocked = artwork !== undefined && !artwork.routeEligible;
+                const name = nameOf(artworkId);
                 return (
-                  <View key={travelMode} style={styles.comparisonCard}>
-                    <Text style={styles.cardTitle}>{travelModeNames[travelMode]}</Text>
-                    <Text>{`${formatDuration(optimized.durationSeconds)} e ${formatDistance(optimized.distanceMeters)}`}</Text>
-                    <View>
-                      {optimized.artworkOrder.map((artworkId, index) => (
-                        <Text key={artworkId}>{`${index + 1}. ${nameOf(artworkId)}`}</Text>
-                      ))}
+                  <View key={artworkId} style={styles.selectedItem}>
+                    <View style={styles.itemNumber}>
+                      <Text style={styles.itemNumberText}>{orderMethod === 'manual' ? index + 1 : '•'}</Text>
+                    </View>
+                    <View style={styles.itemTexts}>
+                      <Text>{name}</Text>
+                      {isBlocked && <Text style={styles.small}>{`Bloqueada: ${artwork.blockReasons}`}</Text>}
+                    </View>
+                    <View style={styles.itemButtons}>
+                      {orderMethod === 'manual' && (
+                        <>
+                          <IconButton
+                            icon='arrow-upward'
+                            hint='Subir'
+                            disabled={index === 0}
+                            onPress={() => moveArtwork(index, -1)}
+                          />
+                          <IconButton
+                            icon='arrow-downward'
+                            hint='Descer'
+                            disabled={index === selectedIds.length - 1}
+                            onPress={() => moveArtwork(index, 1)}
+                          />
+                        </>
+                      )}
+                      <IconButton icon='close' hint='Tirar do roteiro' onPress={() => removeArtwork(artworkId)} />
                     </View>
                   </View>
                 );
               })}
             </View>
-          </View>
-        )}
 
-        <Text style={styles.sectionTitle}>4. Guardar</Text>
-        <ActionButton
-          label={editingRouteId === null ? 'Guardar roteiro novo' : 'Guardar mudanças no roteiro'}
-          onPress={saveRoute}
-          disabled={selectionIsTooSmall || loadingText !== null}
-        />
-        {message?.place === 'save' && <MessageBox kind={message.kind} text={message.text} />}
-      </View>
-    </ScrollView>
+            <View style={styles.searchBox}>
+              <MaterialIcons name='search' size={22} color={magenta} />
+              <TextInput
+                placeholder='Buscar obra por nome ou endereço'
+                placeholderTextColor={vinho}
+                value={searchText}
+                onChangeText={setSearchText}
+                style={[styles.searchInput, inputFont]}
+              />
+            </View>
+            <Text style={styles.small}>{searchCountText}</Text>
+            {selectionIsFull && (
+              <MessageBox kind='info' text={`O roteiro já tem ${maximumArtworks} obras, o máximo.`} />
+            )}
+            <View>
+              {shownIds.map((artworkId) => {
+                const artwork = artworksById.get(artworkId);
+                return (
+                  <Pressable
+                    key={artworkId}
+                    disabled={selectionIsFull}
+                    onPress={() => addArtwork(artworkId)}
+                    style={({ pressed }) => [styles.searchItem, pressed && styles.searchItemPressed]}
+                  >
+                    <View style={styles.itemTexts}>
+                      <Text>{nameOf(artworkId)}</Text>
+                      {artwork?.address ? <Text style={styles.small}>{artwork.address}</Text> : null}
+                    </View>
+                    <MaterialIcons name='add-circle-outline' size={24} color={magenta} />
+                  </Pressable>
+                );
+              })}
+            </View>
+          </StepCard>
+
+          {/* ---------------------------------- 3. A PRÉVIA ---------------------------------- */}
+          <StepCard number={3} title='Prévia'>
+            <ChoiceGroup
+              options={travelModeOptions}
+              selected={previewTravelMode}
+              onChange={(travelMode) => {
+                setPreviewTravelMode(travelMode);
+                setPreview(null);
+              }}
+            />
+            <View style={styles.buttonRow}>
+              <ActionButton
+                label='Ver traçado'
+                icon='map'
+                onPress={requestPreview}
+                disabled={selectionIsTooSmall || loadingText !== null}
+              />
+              {orderMethod === 'manual' && (
+                <ActionButton
+                  label='Comparar com a ordem otimizada'
+                  icon='compare-arrows'
+                  variant='light'
+                  onPress={requestComparison}
+                  disabled={selectionIsTooSmall || loadingText !== null}
+                />
+              )}
+            </View>
+            {selectionIsTooSmall && <Text style={styles.small}>{`Escolha ao menos ${minimumArtworks} obras.`}</Text>}
+
+            {loadingText && <MessageBox kind='info' text={loadingText} />}
+            {message?.place === 'preview' && <MessageBox kind={message.kind} text={message.text} />}
+
+            {preview && (
+              <PlannedRouteDetails
+                plannedRoute={preview.plannedRoute}
+                warnings={preview.warnings}
+                artworksById={artworksById}
+              />
+            )}
+
+            {comparison && orderMethod === 'manual' && (
+              <View style={styles.comparison}>
+                <Text style={styles.comparisonTitle}>Ordem otimizada pelo Google</Text>
+                <WarningList warnings={comparison.warnings} artworksById={artworksById} />
+                <View style={styles.cards}>
+                  {travelModeOptions.map(({ value: travelMode }) => {
+                    const optimized = comparison.optimizedOrders[travelMode];
+                    return (
+                      <View key={travelMode} style={styles.comparisonCard}>
+                        <View style={styles.buttonRow}>
+                          <MaterialIcons name={travelModeIcons[travelMode]} size={22} color={magenta} />
+                          <Text style={styles.cardTitle}>{travelModeNames[travelMode]}</Text>
+                        </View>
+                        <Text style={styles.cardTotal}>
+                          {`${formatDuration(optimized.durationSeconds)} · ${formatDistance(optimized.distanceMeters)}`}
+                        </Text>
+                        {optimized.artworkOrder.map((artworkId, index) => (
+                          <Text key={artworkId} style={styles.small}>{`${index + 1}. ${nameOf(artworkId)}`}</Text>
+                        ))}
+                      </View>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+          </StepCard>
+
+          {/* ---------------------------------- 4. GUARDAR ---------------------------------- */}
+          <StepCard number={4} title='Guardar'>
+            <ActionButton
+              label={editingRouteId === null ? 'Guardar roteiro novo' : 'Guardar mudanças'}
+              icon='save'
+              onPress={saveRoute}
+              disabled={selectionIsTooSmall || loadingText !== null}
+            />
+            {message?.place === 'save' && <MessageBox kind={message.kind} text={message.text} />}
+          </StepCard>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: branco,
+  },
   page: {
     padding: 16,
     alignItems: 'center',
@@ -450,38 +504,41 @@ const styles = StyleSheet.create({
   content: {
     width: '100%',
     maxWidth: 1000,
-    gap: 10,
+    gap: 16,
   },
-  titleRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  gateCard: {
+    width: '100%',
+    maxWidth: 400,
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
+    gap: 12,
+    padding: 24,
+    borderWidth: 1,
+    borderColor: rosa,
+    borderRadius: 8,
+    marginTop: 24,
   },
-  pageTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-  },
-  sectionTitle: {
+  gateTitle: {
     fontSize: 18,
     fontWeight: '700',
-    marginTop: 12,
-  },
-  subsectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  label: {
-    fontWeight: '600',
   },
   input: {
-    borderWidth: 1,
-    borderColor: '#888888',
-    borderRadius: 6,
-    padding: 8,
-    backgroundColor: '#FFFFFF',
+    width: '100%',
     maxWidth: 480,
+    borderWidth: 1,
+    borderColor: magenta,
+    borderRadius: 8,
+    padding: 10,
+    backgroundColor: branco,
+    color: magenta,
+  },
+  small: {
+    fontSize: 13,
+    color: vinho,
+  },
+  cards: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
   },
   buttonRow: {
     flexDirection: 'row',
@@ -489,51 +546,82 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  selectedList: {
-    gap: 6,
-  },
   selectedItem: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
+    gap: 10,
+    paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#EEEEEE',
-    paddingBottom: 6,
+    borderBottomColor: rosa,
   },
-  selectedName: {
-    flexShrink: 1,
+  itemNumber: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: magenta,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  searchList: {
-    gap: 4,
+  itemNumberText: {
+    color: branco,
+    fontWeight: '700',
+    fontSize: 13,
+  },
+  itemTexts: {
+    flex: 1, // o nome ocupa o meio e quebra a linha, e os botões ficam sempre à direita
+  },
+  itemButtons: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: magenta,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    maxWidth: 480,
+  },
+  searchInput: {
+    flex: 1,
+    paddingVertical: 10,
+    color: magenta,
   },
   searchItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    borderBottomWidth: 1,
+    borderBottomColor: rosa,
   },
-  searchName: {
-    flexShrink: 1,
+  searchItemPressed: {
+    backgroundColor: rosa,
   },
   comparison: {
-    gap: 8,
+    gap: 10,
   },
-  comparisonColumns: {
-    flexDirection: 'row',
-    flexWrap: 'wrap', // em tela pequena, um modo embaixo do outro
-    gap: 12,
+  comparisonTitle: {
+    fontSize: 16,
+    fontWeight: '700',
   },
   comparisonCard: {
     flexGrow: 1,
     flexBasis: 220,
     borderWidth: 1,
     borderColor: magenta,
-    borderRadius: 6,
-    padding: 10,
+    borderRadius: 8,
+    padding: 12,
     gap: 4,
   },
   cardTitle: {
+    fontWeight: '700',
+  },
+  cardTotal: {
+    fontSize: 18,
     fontWeight: '700',
   },
 });

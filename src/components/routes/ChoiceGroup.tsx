@@ -1,30 +1,35 @@
 import { JSX } from 'react';
 
+import { MaterialIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { magenta } from '@utils';
+import { branco, magenta, rosa, useTheme } from '@utils';
+
+import { ChoiceOption } from './texts';
 
 type ChoiceGroupProps<Value extends string> = {
-  options: { value: Value; label: string }[];
+  options: ChoiceOption<Value>[];
   selected: Value;
   onChange: (value: Value) => void;
 };
 
-// Escolha de uma opção só (modo, tipo de roteiro): a escolhida fica cheia e com a bolinha marcada.
+// Botões lado a lado para escolher uma opção só (modo, tipo de roteiro): a escolhida fica magenta.
 function ChoiceGroup<Value extends string>({ options, selected, onChange }: ChoiceGroupProps<Value>): JSX.Element {
+  const { theme } = useTheme();
+
   return (
     <View style={styles.group}>
       {options.map((option) => {
         const isSelected = option.value === selected;
+        const color = isSelected ? branco : magenta;
         return (
           <Pressable
             key={option.value}
             onPress={() => onChange(option.value)}
             style={[styles.option, isSelected && styles.selected]}
           >
-            <Text style={[styles.label, isSelected && styles.selectedLabel]}>
-              {isSelected ? `● ${option.label}` : `○ ${option.label}`}
-            </Text>
+            <MaterialIcons name={option.icon} size={22} color={color} />
+            <Text style={[styles.label, { color, fontFamily: theme.button.font.fontFamily }]}>{option.label}</Text>
           </Pressable>
         );
       })}
@@ -35,26 +40,26 @@ function ChoiceGroup<Value extends string>({ options, selected, onChange }: Choi
 const styles = StyleSheet.create({
   group: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: 8,
+    maxWidth: 480, // no computador os botões não esticam a tela toda
   },
   option: {
-    borderWidth: 2,
+    flex: 1, // no celular os botões dividem a largura
+    alignItems: 'center',
+    gap: 2,
+    borderWidth: 1,
     borderColor: magenta,
-    borderRadius: 20,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    backgroundColor: '#FFFFFF',
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 6,
+    backgroundColor: rosa,
   },
   selected: {
     backgroundColor: magenta,
   },
   label: {
-    color: magenta,
-  },
-  selectedLabel: {
-    color: '#FFFFFF',
     fontWeight: '600',
+    fontSize: 13,
   },
 });
 

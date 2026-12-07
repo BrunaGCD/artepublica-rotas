@@ -1,28 +1,40 @@
 import { JSX, useEffect, useState } from 'react';
 
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { Text } from '@base-components';
 import {
   ActionButton,
   artworkName,
   ChoiceGroup,
+  Collapsible,
   MessageBox,
+  orderMethodIcons,
+  PageHeader,
   PlannedRouteDetails,
+  RouteCard,
+  routeCardSubtitle,
+  StepCard,
   travelModeOptions,
   WarningList,
 } from '@components';
 import {
+  branco,
   errorTextFor,
   findRoute,
   listRoutes,
+  magenta,
   PlannedRoute,
   requestRouteForUse,
+  rosa,
   RouteArtwork,
   RouteSummary,
   RouteWarning,
   SavedRoute,
   TravelMode,
   UserPosition,
+  vinho,
 } from '@utils';
 
 type LocationChoice = 'not_asked' | 'accepted' | 'refused'; // a pessoa decide antes de o site pedir a posição
@@ -135,113 +147,117 @@ function RouteUse(): JSX.Element {
     requestPlannedRoute(accepted);
   }
 
+  function changeLocationChoice() {
+    setLocationChoice('not_asked');
+    setShowLocationNotice(true); // mostra o aviso de novo, antes de qualquer pedido
+  }
+
   // ----------------------------------------------------------------------------------------------------
   //                                            TELA
   // ----------------------------------------------------------------------------------------------------
   return (
-    <ScrollView contentContainerStyle={styles.page}>
-      <View style={styles.content}>
-        <Text style={styles.pageTitle}>Roteiros</Text>
-        <Text>Escolha um roteiro e um modo para ver o traçado pelas ruas, calculado pelo Google.</Text>
-
-        <Text style={styles.sectionTitle}>1. Roteiro</Text>
-        {listError && <MessageBox kind='error' text={listError} />}
-        {routes === null && !listError && <MessageBox kind='info' text='Carregando os roteiros...' />}
-        {routes?.length === 0 && <MessageBox kind='info' text='Ainda não há roteiros guardados.' />}
-        <View style={styles.routeList}>
-          {routes?.map((routeSummary) => {
-            const orderText = routeSummary.orderMethod === 'manual' ? 'com ordem' : 'sem ordem';
-            const label = `${routeSummary.name} (${routeSummary.artworkCount} obras, ${orderText})`;
-            const isChosen = route?.id === routeSummary.id;
-            return (
-              <View key={routeSummary.id}>
-                <ActionButton
-                  label={isChosen ? `✓ ${label}` : label}
-                  variant={isChosen ? 'main' : 'light'}
+    <View style={styles.screen}>
+      <PageHeader title='Roteiros' />
+      <ScrollView contentContainerStyle={styles.page}>
+        <View style={styles.content}>
+          <StepCard number={1} title='Escolha um roteiro'>
+            {listError && <MessageBox kind='error' text={listError} />}
+            {routes === null && !listError && <MessageBox kind='info' text='Carregando os roteiros...' />}
+            {routes?.length === 0 && <MessageBox kind='info' text='Ainda não há roteiros.' />}
+            <View style={styles.cards}>
+              {routes?.map((routeSummary) => (
+                <RouteCard
+                  key={routeSummary.id}
+                  title={routeSummary.name}
+                  subtitle={routeCardSubtitle(routeSummary.artworkCount, routeSummary.orderMethod)}
+                  icon={orderMethodIcons[routeSummary.orderMethod]}
+                  selected={route?.id === routeSummary.id}
                   onPress={() => chooseRoute(routeSummary.id)}
                 />
-              </View>
-            );
-          })}
-        </View>
-
-        {route && (
-          <>
-            <Text style={styles.sectionTitle}>{`Obras de "${route.name}"`}</Text>
-            <Text>
-              {route.orderMethod === 'manual'
-                ? 'Roteiro com ordem: as obras são visitadas nesta ordem.'
-                : 'Roteiro sem ordem: o Google calcula a ordem no uso, a partir de onde você está.'}
-            </Text>
-            <View>
-              {route.artworks.map((artwork, index) => (
-                <Text key={artwork.id}>
-                  {`${route.orderMethod === 'manual' ? `${index + 1}.` : '•'} ${artworkName(artwork, artwork.id)}${artwork.address ? `, ${artwork.address}` : ''}`}
-                </Text>
               ))}
             </View>
-            <WarningList warnings={routeWarnings} artworksById={artworksById} />
+          </StepCard>
 
-            <Text style={styles.sectionTitle}>2. Modo</Text>
-            <ChoiceGroup options={travelModeOptions} selected={travelMode} onChange={chooseTravelMode} />
+          {route && (
+            <StepCard number={2} title={route.name}>
+              <WarningList warnings={routeWarnings} artworksById={artworksById} />
+              <Collapsible label={`Ver as ${route.artworks.length} obras`}>
+                {route.artworks.map((artwork, index) => (
+                  <Text key={artwork.id}>
+                    {`${route.orderMethod === 'manual' ? `${index + 1}.` : '•'} ${artworkName(artwork, artwork.id)}`}
+                  </Text>
+                ))}
+              </Collapsible>
 
-            <Text style={styles.sectionTitle}>3. Traçado</Text>
-            <ActionButton label='Ver traçado' onPress={onSeeRoutePress} disabled={loadingText !== null} />
+              <ChoiceGroup options={travelModeOptions} selected={travelMode} onChange={chooseTravelMode} />
+              <ActionButton label='Ver traçado' icon='map' onPress={onSeeRoutePress} disabled={loadingText !== null} />
 
-            {showLocationNotice && (
-              <View style={styles.locationNotice}>
-                <Text style={styles.noticeTitle}>Usar a sua localização?</Text>
-                <Text>
-                  A localização serve só para o traçado começar onde você está. Ela vai apenas neste pedido ao backend,
-                  que a envia ao Google para calcular o traçado, e não é guardada. Sem ela, o traçado começa numa das
-                  obras do roteiro.
-                </Text>
-                <View style={styles.buttonRow}>
-                  <ActionButton label='Usar minha localização' onPress={() => answerLocationNotice(true)} />
-                  <ActionButton
-                    label='Seguir sem localização'
-                    variant='light'
-                    onPress={() => answerLocationNotice(false)}
-                  />
+              {showLocationNotice && (
+                <View style={styles.locationNotice}>
+                  <View style={styles.row}>
+                    <MaterialIcons name='my-location' size={20} color={magenta} />
+                    <Text style={styles.noticeTitle}>Usar a sua localização?</Text>
+                  </View>
+                  <Text style={styles.noticeText}>
+                    Ela só serve para o traçado começar onde você está: vai neste pedido para o Google calcular o
+                    traçado e não é guardada. Sem ela, o traçado começa numa obra do roteiro.
+                  </Text>
+                  <View style={styles.row}>
+                    <ActionButton
+                      label='Usar localização'
+                      icon='my-location'
+                      onPress={() => answerLocationNotice(true)}
+                    />
+                    <ActionButton
+                      label='Sem localização'
+                      icon='location-off'
+                      variant='light'
+                      onPress={() => answerLocationNotice(false)}
+                    />
+                  </View>
                 </View>
-              </View>
-            )}
+              )}
 
-            {locationChoice !== 'not_asked' && !showLocationNotice && (
-              <View style={styles.buttonRow}>
-                <Text>
-                  {locationChoice === 'accepted'
-                    ? 'Você aceitou usar a localização.'
-                    : 'Você escolheu seguir sem localização.'}
-                </Text>
-                <ActionButton
-                  label='Mudar a escolha da localização'
-                  variant='light'
-                  onPress={() => {
-                    setLocationChoice('not_asked');
-                    setShowLocationNotice(true);
-                  }}
+              {locationChoice !== 'not_asked' && !showLocationNotice && (
+                <View style={styles.row}>
+                  <MaterialIcons
+                    name={locationChoice === 'accepted' ? 'my-location' : 'location-off'}
+                    size={18}
+                    color={vinho}
+                  />
+                  <Text style={styles.small}>
+                    {locationChoice === 'accepted' ? 'Com a sua localização' : 'Sem a sua localização'}
+                  </Text>
+                  <ActionButton label='Mudar' variant='light' onPress={changeLocationChoice} />
+                </View>
+              )}
+
+              {locationUnavailable && (
+                <MessageBox kind='info' text='O navegador não deu a localização, então o traçado segue sem ela.' />
+              )}
+              {loadingText && <MessageBox kind='info' text={loadingText} />}
+              {errorText && <MessageBox kind='error' text={errorText} />}
+              {plannedRoute && (
+                <PlannedRouteDetails
+                  plannedRoute={plannedRoute}
+                  warnings={plannedWarnings}
+                  artworksById={artworksById}
                 />
-              </View>
-            )}
-
-            {locationUnavailable && (
-              <MessageBox kind='info' text='O navegador não informou a localização, então o traçado segue sem ela.' />
-            )}
-            {loadingText && <MessageBox kind='info' text={loadingText} />}
-            {errorText && <MessageBox kind='error' text={errorText} />}
-            {plannedRoute && (
-              <PlannedRouteDetails plannedRoute={plannedRoute} warnings={plannedWarnings} artworksById={artworksById} />
-            )}
-          </>
-        )}
-        {!route && errorText && <MessageBox kind='error' text={errorText} />}
-      </View>
-    </ScrollView>
+              )}
+            </StepCard>
+          )}
+          {!route && errorText && <MessageBox kind='error' text={errorText} />}
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: branco,
+  },
   page: {
     padding: 16,
     alignItems: 'center',
@@ -249,36 +265,36 @@ const styles = StyleSheet.create({
   content: {
     width: '100%',
     maxWidth: 1000,
+    gap: 16,
+  },
+  cards: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
-  },
-  pageTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    marginTop: 12,
-  },
-  routeList: {
-    gap: 8,
   },
   locationNotice: {
     borderWidth: 1,
-    borderColor: '#2B61C6',
-    backgroundColor: '#EEF3FC',
-    borderRadius: 6,
+    borderColor: magenta,
+    backgroundColor: rosa,
+    borderRadius: 8,
     padding: 12,
     gap: 8,
   },
   noticeTitle: {
     fontWeight: '700',
   },
-  buttonRow: {
+  noticeText: {
+    color: vinho,
+  },
+  row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: 8,
+  },
+  small: {
+    fontSize: 13,
+    color: vinho,
   },
 });
 

@@ -1,8 +1,10 @@
 import { JSX } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { StyleSheet, View } from 'react-native';
 
-import { RouteArtwork, RouteWarning } from '@utils';
+import { Text } from '@base-components';
+import { amarelo, branco, laranja, RouteArtwork, RouteWarning, vinho } from '@utils';
 
 import { warningText } from './texts';
 
@@ -11,35 +13,40 @@ type WarningListProps = {
   artworksById: Map<number, RouteArtwork>; // para trocar o ID da obra pelo nome no aviso
 };
 
-// Os avisos do backend em texto, com o nome da obra no lugar do ID.
+// Os avisos do backend, um por linha com o ícone de atenção, e com o nome da obra no lugar do ID.
 function WarningList({ warnings, artworksById }: WarningListProps): JSX.Element | null {
   if (warnings.length === 0) return null;
 
   return (
-    <View style={styles.list}>
-      <Text style={styles.title}>Avisos</Text>
+    <View style={styles.box}>
       {warnings.map((warning) => (
-        <Text key={warning.code} style={styles.warning}>
-          {warningText(warning, artworksById)}
-        </Text>
+        <View key={warning.code} style={styles.warning}>
+          <MaterialIcons name='warning-amber' size={18} color={laranja} />
+          <Text style={styles.text}>{warningText(warning, artworksById)}</Text>
+        </View>
       ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  list: {
+  box: {
     borderLeftWidth: 4,
-    borderLeftColor: '#FFC003',
-    backgroundColor: '#FFF8E1',
-    padding: 12,
+    borderLeftColor: amarelo,
+    backgroundColor: branco,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
     gap: 6,
   },
-  title: {
-    fontWeight: '700',
-  },
   warning: {
-    color: '#333333',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 6,
+  },
+  text: {
+    flexShrink: 1,
+    color: vinho,
+    fontSize: 13,
   },
 });
 

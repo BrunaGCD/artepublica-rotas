@@ -1,11 +1,13 @@
 import { JSX } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { RouteMap, RouteMapStop } from '@base-components';
-import { PlannedRoute, RouteArtwork, RouteWarning } from '@utils';
+import { RouteMap, RouteMapStop, Text } from '@base-components';
+import { magenta, PlannedRoute, RouteArtwork, RouteWarning, vinho } from '@utils';
 
-import { artworkName, formatDistance, formatDuration, travelModeNames } from './texts';
+import Collapsible from './Collapsible';
+import { artworkName, formatDistance, formatDuration, travelModeIcons } from './texts';
 import WarningList from './WarningList';
 
 type PlannedRouteDetailsProps = {
@@ -14,8 +16,11 @@ type PlannedRouteDetailsProps = {
   artworksById: Map<number, RouteArtwork>; // nome e posição de cada obra do traçado
 };
 
-// O traçado devolvido pelo backend: o mapa, e ao lado (ou abaixo) a mesma ordem em texto, trecho a trecho.
+// O traçado devolvido pelo backend: o total em destaque, o mapa grande e a ordem com os trechos recolhida.
 function PlannedRouteDetails({ plannedRoute, warnings, artworksById }: PlannedRouteDetailsProps): JSX.Element {
+  const { width } = useWindowDimensions();
+  const mapHeight = width < 600 ? 340 : 440; // no celular o mapa não ocupa a tela inteira
+
   const orderNumberById = new Map(plannedRoute.artworkOrder.map((artworkId, index) => [artworkId, index + 1])); // número de cada obra na visita
 
   const stops: RouteMapStop[] = [];
@@ -30,49 +35,44 @@ function PlannedRouteDetails({ plannedRoute, warnings, artworksById }: PlannedRo
     });
   });
 
-  function placeName(artworkId: number | null): string {
-    if (artworkId === null) return 'sua posição'; // o trecho que sai de onde a pessoa está
-    return `${orderNumberById.get(artworkId)}. ${artworkName(artworksById.get(artworkId), artworkId)}`;
+  function placeNumber(artworkId: number | null): string {
+    if (artworkId === null) return 'Você'; // o trecho que sai de onde a pessoa está
+    return String(orderNumberById.get(artworkId));
   }
 
-  const startText =
-    plannedRoute.startsAt === 'user_position'
-      ? 'O traçado parte da sua posição.'
-      : 'O traçado começa na obra 1 da ordem abaixo.';
+  const startText = plannedRoute.startsAt === 'user_position' ? 'Começa onde você está.' : 'Começa na obra 1.';
 
   return (
     <View style={styles.container}>
       <WarningList warnings={warnings} artworksById={artworksById} />
 
-      <View style={styles.columns}>
-        <View style={styles.mapBox}>
-          <RouteMap stops={stops} encodedPolylines={plannedRoute.legs.map((leg) => leg.encodedPolyline)} />
-        </View>
-
-        <View style={styles.textBox}>
-          <Text style={styles.title}>{`Traçado (${travelModeNames[plannedRoute.travelMode].toLowerCase()})`}</Text>
+      <View style={styles.summary}>
+        <MaterialIcons name={travelModeIcons[plannedRoute.travelMode]} size={32} color={magenta} />
+        <View>
           <Text style={styles.total}>
-            {`Total: ${formatDuration(plannedRoute.durationSeconds)} e ${formatDistance(plannedRoute.distanceMeters)} pelas ruas.`}
+            {`${formatDuration(plannedRoute.durationSeconds)} · ${formatDistance(plannedRoute.distanceMeters)}`}
           </Text>
-          <Text>{startText}</Text>
-
-          <Text style={styles.subtitle}>Ordem de visita</Text>
-          <View>
-            {plannedRoute.artworkOrder.map((artworkId, index) => (
-              <Text key={artworkId}>{`${index + 1}. ${artworkName(artworksById.get(artworkId), artworkId)}`}</Text>
-            ))}
-          </View>
-
-          <Text style={styles.subtitle}>Trechos</Text>
-          <View>
-            {plannedRoute.legs.map((leg, index) => (
-              <Text key={index} style={styles.leg}>
-                {`De ${placeName(leg.fromArtworkId)} até ${placeName(leg.toArtworkId)}: ${formatDuration(leg.durationSeconds)}, ${formatDistance(leg.distanceMeters)}`}
-              </Text>
-            ))}
-          </View>
+          <Text style={styles.small}>{`${startText} Distância pelas ruas.`}</Text>
         </View>
       </View>
+
+      <View style={[styles.mapBox, { height: mapHeight }]}>
+        <RouteMap stops={stops} encodedPolylines={plannedRoute.legs.map((leg) => leg.encodedPolyline)} />
+      </View>
+
+      <Collapsible label='Ver ordem e trechos'>
+        <Text style={styles.subtitle}>Ordem</Text>
+        {plannedRoute.artworkOrder.map((artworkId, index) => (
+          <Text key={artworkId}>{`${index + 1}. ${artworkName(artworksById.get(artworkId), artworkId)}`}</Text>
+        ))}
+
+        <Text style={styles.subtitle}>Trechos</Text>
+        {plannedRoute.legs.map((leg, index) => (
+          <Text key={index}>
+            {`${placeNumber(leg.fromArtworkId)} → ${placeNumber(leg.toArtworkId)}: ${formatDuration(leg.durationSeconds)}, ${formatDistance(leg.distanceMeters)}`}
+          </Text>
+        ))}
+      </Collapsible>
     </View>
   );
 }
@@ -81,35 +81,27 @@ const styles = StyleSheet.create({
   container: {
     gap: 12,
   },
-  columns: {
+  summary: {
     flexDirection: 'row',
-    flexWrap: 'wrap', // em tela pequena, o texto desce para baixo do mapa
-    gap: 16,
+    alignItems: 'center',
+    gap: 10,
+  },
+  total: {
+    fontSize: 26,
+    fontWeight: '700',
+  },
+  small: {
+    fontSize: 13,
+    color: vinho,
   },
   mapBox: {
-    flexGrow: 1,
-    flexBasis: 320,
-    height: 380,
-    minWidth: 260,
-  },
-  textBox: {
-    flexGrow: 1,
-    flexBasis: 280,
-    gap: 4,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '700',
+    width: '100%',
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   subtitle: {
     fontWeight: '700',
-    marginTop: 8,
-  },
-  total: {
-    fontWeight: '600',
-  },
-  leg: {
-    marginBottom: 2,
+    marginTop: 6,
   },
 });
 
