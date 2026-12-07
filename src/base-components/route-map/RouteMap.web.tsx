@@ -59,7 +59,7 @@ function RouteMapCanvas({ stops, encodedPolylines }: RouteMapProps): JSX.Element
       return new google.maps.marker.AdvancedMarkerElement({
         map,
         position,
-        title: `${stop.number}. ${stop.title}`, // o leitor de tela e o mouse mostram o nome da obra
+        title: `${stop.number}. ${stop.title}`, // nome da obra ao parar o mouse no marcador
         content: createNumberContent(stop.number),
       });
     });

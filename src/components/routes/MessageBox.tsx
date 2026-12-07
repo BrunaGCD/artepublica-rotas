@@ -7,13 +7,9 @@ type MessageBoxProps = {
   text: string;
 };
 
-// Mensagem de erro, de sucesso ou de espera, anunciada pelo leitor de tela.
+// Mensagem de erro, de sucesso ou de espera, com a cor de cada tipo.
 function MessageBox({ kind, text }: MessageBoxProps): JSX.Element {
-  return (
-    <Text role={kind === 'error' ? 'alert' : 'status'} style={[styles.box, styles[kind]]}>
-      {text}
-    </Text>
-  );
+  return <Text style={[styles.box, styles[kind]]}>{text}</Text>;
 }
 
 const styles = StyleSheet.create({

@@ -36,7 +36,7 @@ import {
 
 const minimumArtworks = 2; // os mesmos limites do backend
 const maximumArtworks = 25;
-const maximumSearchResults = 20; // a lista da busca fica curta para dar para navegar com o Tab
+const maximumSearchResults = 20; // a lista inteira tem centenas de obras, então a busca mostra só as primeiras
 
 type MessagePlace = 'top' | 'preview' | 'save'; // a mensagem aparece perto do botão que a causou
 
@@ -56,9 +56,6 @@ function simplifyText(text: string): string {
 function RouteAssembly(): JSX.Element {
   const [adminPassword, setAdminPassword] = useState(''); // só na memória da página, nunca no código
   const [passwordConfirmed, setPasswordConfirmed] = useState(false); // a montagem só aparece depois da senha certa
-  const [passwordFocused, setPasswordFocused] = useState(false);
-  const [nameFocused, setNameFocused] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
 
   const [artworksById, setArtworksById] = useState(new Map<number, RouteArtwork>()); // obras que podem entrar e as do roteiro aberto
   const [eligibleIds, setEligibleIds] = useState<number[]>([]);
@@ -245,25 +242,18 @@ function RouteAssembly(): JSX.Element {
     return (
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
         <View style={styles.content}>
-          <Text role='heading' aria-level={1} style={styles.pageTitle}>
-            Montar roteiro
-          </Text>
+          <Text style={styles.pageTitle}>Montar roteiro</Text>
           <Text>Só a equipe da plataforma monta roteiros. Digite a senha de administrador para entrar.</Text>
 
-          <Text nativeID='admin-password-label' style={styles.label}>
-            Senha de administrador
-          </Text>
+          <Text style={styles.label}>Senha de administrador</Text>
           <TextInput
-            aria-labelledby='admin-password-label'
             secureTextEntry
             autoComplete='off'
             autoFocus
             value={adminPassword}
             onChangeText={setAdminPassword}
             onSubmitEditing={enterAssembly} // Enter no campo também entra
-            onFocus={() => setPasswordFocused(true)}
-            onBlur={() => setPasswordFocused(false)}
-            style={[styles.input, passwordFocused && styles.inputFocused]}
+            style={styles.input}
           />
           <ActionButton label='Entrar' onPress={enterAssembly} disabled={loadingText !== null} />
           {loadingText && <MessageBox kind='info' text={loadingText} />}
@@ -281,17 +271,13 @@ function RouteAssembly(): JSX.Element {
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps='handled'>
       <View style={styles.content}>
         <View style={styles.titleRow}>
-          <Text role='heading' aria-level={1} style={styles.pageTitle}>
-            Montar roteiro
-          </Text>
+          <Text style={styles.pageTitle}>Montar roteiro</Text>
           <ActionButton label='Sair da montagem' variant='light' onPress={leaveAssembly} />
         </View>
         {loadError && <MessageBox kind='error' text={loadError} />}
         {message?.place === 'top' && <MessageBox kind={message.kind} text={message.text} />}
 
-        <Text role='heading' aria-level={2} style={styles.sectionTitle}>
-          1. Roteiro novo ou guardado
-        </Text>
+        <Text style={styles.sectionTitle}>1. Roteiro novo ou guardado</Text>
         <View style={styles.buttonRow}>
           <ActionButton
             label={editingRouteId === null ? '✓ Roteiro novo' : 'Começar um roteiro novo'}
@@ -304,9 +290,6 @@ function RouteAssembly(): JSX.Element {
               <ActionButton
                 key={savedRoute.id}
                 label={isOpen ? `✓ ${savedRoute.name}` : savedRoute.name}
-                accessibilityLabel={
-                  isOpen ? `${savedRoute.name}, aberto para mudar` : `Mudar o roteiro ${savedRoute.name}`
-                }
                 variant={isOpen ? 'main' : 'light'}
                 onPress={() => openSavedRoute(savedRoute.id)}
               />
@@ -314,43 +297,28 @@ function RouteAssembly(): JSX.Element {
           })}
         </View>
 
-        <Text nativeID='route-name-label' style={styles.label}>
-          Nome do roteiro
-        </Text>
-        <TextInput
-          aria-labelledby='route-name-label'
-          value={routeName}
-          onChangeText={setRouteName}
-          maxLength={200}
-          onFocus={() => setNameFocused(true)}
-          onBlur={() => setNameFocused(false)}
-          style={[styles.input, nameFocused && styles.inputFocused]}
-        />
+        <Text style={styles.label}>Nome do roteiro</Text>
+        <TextInput value={routeName} onChangeText={setRouteName} maxLength={200} style={styles.input} />
 
         <Text style={styles.label}>Tipo de roteiro</Text>
-        <ChoiceGroup
-          groupLabel='Tipo de roteiro'
-          options={orderMethodOptions}
-          selected={orderMethod}
-          onChange={chooseOrderMethod}
-        />
+        <ChoiceGroup options={orderMethodOptions} selected={orderMethod} onChange={chooseOrderMethod} />
         <Text>
           {orderMethod === 'manual'
             ? 'No manual, a ordem que você escolher é guardada.'
             : 'No sem ordem, só o grupo de obras é guardado, e o Google calcula a ordem no uso.'}
         </Text>
 
-        <Text role='heading' aria-level={2} style={styles.sectionTitle}>
+        <Text style={styles.sectionTitle}>
           {`2. Obras escolhidas (${selectedIds.length} de ${maximumArtworks}, mínimo ${minimumArtworks})`}
         </Text>
         {selectedIds.length === 0 && <Text>Nenhuma obra escolhida ainda. Use a busca abaixo.</Text>}
-        <View role='list' style={styles.selectedList}>
+        <View style={styles.selectedList}>
           {selectedIds.map((artworkId, index) => {
             const artwork = artworksById.get(artworkId);
             const blockedText = artwork && !artwork.routeEligible ? ` (bloqueada: ${artwork.blockReasons})` : '';
             const name = nameOf(artworkId);
             return (
-              <View role='listitem' key={artworkId} style={styles.selectedItem}>
+              <View key={artworkId} style={styles.selectedItem}>
                 <Text style={styles.selectedName}>
                   {`${orderMethod === 'manual' ? `${index + 1}.` : '•'} ${name}${blockedText}`}
                 </Text>
@@ -360,56 +328,39 @@ function RouteAssembly(): JSX.Element {
                       <ActionButton
                         label='Subir'
                         variant='light'
-                        accessibilityLabel={`Subir ${name}`}
                         disabled={index === 0}
                         onPress={() => moveArtwork(index, -1)}
                       />
                       <ActionButton
                         label='Descer'
                         variant='light'
-                        accessibilityLabel={`Descer ${name}`}
                         disabled={index === selectedIds.length - 1}
                         onPress={() => moveArtwork(index, 1)}
                       />
                     </>
                   )}
-                  <ActionButton
-                    label='Tirar'
-                    variant='light'
-                    accessibilityLabel={`Tirar ${name} do roteiro`}
-                    onPress={() => removeArtwork(artworkId)}
-                  />
+                  <ActionButton label='Tirar' variant='light' onPress={() => removeArtwork(artworkId)} />
                 </View>
               </View>
             );
           })}
         </View>
 
-        <Text nativeID='artwork-search-label' style={styles.label}>
-          Buscar obra pelo nome ou endereço
-        </Text>
-        <TextInput
-          aria-labelledby='artwork-search-label'
-          value={searchText}
-          onChangeText={setSearchText}
-          onFocus={() => setSearchFocused(true)}
-          onBlur={() => setSearchFocused(false)}
-          style={[styles.input, searchFocused && styles.inputFocused]}
-        />
-        <Text aria-live='polite'>
+        <Text style={styles.label}>Buscar obra pelo nome ou endereço</Text>
+        <TextInput value={searchText} onChangeText={setSearchText} style={styles.input} />
+        <Text>
           {`${matchingIds.length} obras encontradas${matchingIds.length > shownIds.length ? `, mostrando as ${shownIds.length} primeiras` : ''}.`}
         </Text>
         {selectionIsFull && <MessageBox kind='info' text={`O roteiro já tem ${maximumArtworks} obras, o máximo.`} />}
-        <View role='list' style={styles.searchList}>
+        <View style={styles.searchList}>
           {shownIds.map((artworkId) => {
             const artwork = artworksById.get(artworkId);
             const name = nameOf(artworkId);
             return (
-              <View role='listitem' key={artworkId} style={styles.searchItem}>
+              <View key={artworkId} style={styles.searchItem}>
                 <ActionButton
                   label='Adicionar'
                   variant='light'
-                  accessibilityLabel={`Adicionar ${name}`}
                   disabled={selectionIsFull}
                   onPress={() => addArtwork(artworkId)}
                 />
@@ -419,11 +370,8 @@ function RouteAssembly(): JSX.Element {
           })}
         </View>
 
-        <Text role='heading' aria-level={2} style={styles.sectionTitle}>
-          3. Prévia do traçado
-        </Text>
+        <Text style={styles.sectionTitle}>3. Prévia do traçado</Text>
         <ChoiceGroup
-          groupLabel='Modo da prévia'
           options={travelModeOptions}
           selected={previewTravelMode}
           onChange={(travelMode) => {
@@ -461,22 +409,18 @@ function RouteAssembly(): JSX.Element {
 
         {comparison && orderMethod === 'manual' && (
           <View style={styles.comparison}>
-            <Text role='heading' aria-level={3} style={styles.subsectionTitle}>
-              Ordem otimizada pelo Google, com as mesmas obras
-            </Text>
+            <Text style={styles.subsectionTitle}>Ordem otimizada pelo Google, com as mesmas obras</Text>
             <WarningList warnings={comparison.warnings} artworksById={artworksById} />
             <View style={styles.comparisonColumns}>
               {travelModeOptions.map(({ value: travelMode }) => {
                 const optimized = comparison.optimizedOrders[travelMode];
                 return (
                   <View key={travelMode} style={styles.comparisonCard}>
-                    <Text role='heading' aria-level={4} style={styles.cardTitle}>
-                      {travelModeNames[travelMode]}
-                    </Text>
+                    <Text style={styles.cardTitle}>{travelModeNames[travelMode]}</Text>
                     <Text>{`${formatDuration(optimized.durationSeconds)} e ${formatDistance(optimized.distanceMeters)}`}</Text>
-                    <View role='list'>
+                    <View>
                       {optimized.artworkOrder.map((artworkId, index) => (
-                        <Text role='listitem' key={artworkId}>{`${index + 1}. ${nameOf(artworkId)}`}</Text>
+                        <Text key={artworkId}>{`${index + 1}. ${nameOf(artworkId)}`}</Text>
                       ))}
                     </View>
                   </View>
@@ -486,9 +430,7 @@ function RouteAssembly(): JSX.Element {
           </View>
         )}
 
-        <Text role='heading' aria-level={2} style={styles.sectionTitle}>
-          4. Guardar
-        </Text>
+        <Text style={styles.sectionTitle}>4. Guardar</Text>
         <ActionButton
           label={editingRouteId === null ? 'Guardar roteiro novo' : 'Guardar mudanças no roteiro'}
           onPress={saveRoute}
@@ -540,10 +482,6 @@ const styles = StyleSheet.create({
     padding: 8,
     backgroundColor: '#FFFFFF',
     maxWidth: 480,
-  },
-  inputFocused: {
-    borderColor: '#000000',
-    borderWidth: 2,
   },
   buttonRow: {
     flexDirection: 'row',

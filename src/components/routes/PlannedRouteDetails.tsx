@@ -50,31 +50,23 @@ function PlannedRouteDetails({ plannedRoute, warnings, artworksById }: PlannedRo
         </View>
 
         <View style={styles.textBox}>
-          <Text role='heading' aria-level={3} style={styles.title}>
-            {`Traçado (${travelModeNames[plannedRoute.travelMode].toLowerCase()})`}
-          </Text>
+          <Text style={styles.title}>{`Traçado (${travelModeNames[plannedRoute.travelMode].toLowerCase()})`}</Text>
           <Text style={styles.total}>
             {`Total: ${formatDuration(plannedRoute.durationSeconds)} e ${formatDistance(plannedRoute.distanceMeters)} pelas ruas.`}
           </Text>
           <Text>{startText}</Text>
 
-          <Text role='heading' aria-level={4} style={styles.subtitle}>
-            Ordem de visita
-          </Text>
-          <View role='list'>
+          <Text style={styles.subtitle}>Ordem de visita</Text>
+          <View>
             {plannedRoute.artworkOrder.map((artworkId, index) => (
-              <Text role='listitem' key={artworkId}>
-                {`${index + 1}. ${artworkName(artworksById.get(artworkId), artworkId)}`}
-              </Text>
+              <Text key={artworkId}>{`${index + 1}. ${artworkName(artworksById.get(artworkId), artworkId)}`}</Text>
             ))}
           </View>
 
-          <Text role='heading' aria-level={4} style={styles.subtitle}>
-            Trechos
-          </Text>
-          <View role='list'>
+          <Text style={styles.subtitle}>Trechos</Text>
+          <View>
             {plannedRoute.legs.map((leg, index) => (
-              <Text role='listitem' key={index} style={styles.leg}>
+              <Text key={index} style={styles.leg}>
                 {`De ${placeName(leg.fromArtworkId)} até ${placeName(leg.toArtworkId)}: ${formatDuration(leg.durationSeconds)}, ${formatDistance(leg.distanceMeters)}`}
               </Text>
             ))}

@@ -141,27 +141,22 @@ function RouteUse(): JSX.Element {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.content}>
-        <Text role='heading' aria-level={1} style={styles.pageTitle}>
-          Roteiros
-        </Text>
+        <Text style={styles.pageTitle}>Roteiros</Text>
         <Text>Escolha um roteiro e um modo para ver o traçado pelas ruas, calculado pelo Google.</Text>
 
-        <Text role='heading' aria-level={2} style={styles.sectionTitle}>
-          1. Roteiro
-        </Text>
+        <Text style={styles.sectionTitle}>1. Roteiro</Text>
         {listError && <MessageBox kind='error' text={listError} />}
         {routes === null && !listError && <MessageBox kind='info' text='Carregando os roteiros...' />}
         {routes?.length === 0 && <MessageBox kind='info' text='Ainda não há roteiros guardados.' />}
-        <View role='list' style={styles.routeList}>
+        <View style={styles.routeList}>
           {routes?.map((routeSummary) => {
             const orderText = routeSummary.orderMethod === 'manual' ? 'com ordem' : 'sem ordem';
             const label = `${routeSummary.name} (${routeSummary.artworkCount} obras, ${orderText})`;
             const isChosen = route?.id === routeSummary.id;
             return (
-              <View role='listitem' key={routeSummary.id}>
+              <View key={routeSummary.id}>
                 <ActionButton
                   label={isChosen ? `✓ ${label}` : label}
-                  accessibilityLabel={isChosen ? `${label}, escolhido` : `Escolher ${label}`}
                   variant={isChosen ? 'main' : 'light'}
                   onPress={() => chooseRoute(routeSummary.id)}
                 />
@@ -172,43 +167,30 @@ function RouteUse(): JSX.Element {
 
         {route && (
           <>
-            <Text role='heading' aria-level={2} style={styles.sectionTitle}>
-              {`Obras de "${route.name}"`}
-            </Text>
+            <Text style={styles.sectionTitle}>{`Obras de "${route.name}"`}</Text>
             <Text>
               {route.orderMethod === 'manual'
                 ? 'Roteiro com ordem: as obras são visitadas nesta ordem.'
                 : 'Roteiro sem ordem: o Google calcula a ordem no uso, a partir de onde você está.'}
             </Text>
-            <View role='list'>
+            <View>
               {route.artworks.map((artwork, index) => (
-                <Text role='listitem' key={artwork.id}>
+                <Text key={artwork.id}>
                   {`${route.orderMethod === 'manual' ? `${index + 1}.` : '•'} ${artworkName(artwork, artwork.id)}${artwork.address ? `, ${artwork.address}` : ''}`}
                 </Text>
               ))}
             </View>
             <WarningList warnings={routeWarnings} artworksById={artworksById} />
 
-            <Text role='heading' aria-level={2} style={styles.sectionTitle}>
-              2. Modo
-            </Text>
-            <ChoiceGroup
-              groupLabel='Modo de viagem'
-              options={travelModeOptions}
-              selected={travelMode}
-              onChange={chooseTravelMode}
-            />
+            <Text style={styles.sectionTitle}>2. Modo</Text>
+            <ChoiceGroup options={travelModeOptions} selected={travelMode} onChange={chooseTravelMode} />
 
-            <Text role='heading' aria-level={2} style={styles.sectionTitle}>
-              3. Traçado
-            </Text>
+            <Text style={styles.sectionTitle}>3. Traçado</Text>
             <ActionButton label='Ver traçado' onPress={onSeeRoutePress} disabled={loadingText !== null} />
 
             {showLocationNotice && (
-              <View aria-live='polite' style={styles.locationNotice}>
-                <Text role='heading' aria-level={3} style={styles.noticeTitle}>
-                  Usar a sua localização?
-                </Text>
+              <View style={styles.locationNotice}>
+                <Text style={styles.noticeTitle}>Usar a sua localização?</Text>
                 <Text>
                   A localização serve só para o traçado começar onde você está. Ela vai apenas neste pedido ao backend,
                   que a envia ao Google para calcular o traçado, e não é guardada. Sem ela, o traçado começa numa das

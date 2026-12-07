@@ -11,15 +11,13 @@ type WarningListProps = {
   artworksById: Map<number, RouteArtwork>; // para trocar o ID da obra pelo nome no aviso
 };
 
-// Os avisos do backend em texto, que o leitor de tela anuncia quando aparecem.
+// Os avisos do backend em texto, com o nome da obra no lugar do ID.
 function WarningList({ warnings, artworksById }: WarningListProps): JSX.Element | null {
   if (warnings.length === 0) return null;
 
   return (
-    <View aria-live='polite' style={styles.list}>
-      <Text role='heading' aria-level={3} style={styles.title}>
-        Avisos
-      </Text>
+    <View style={styles.list}>
+      <Text style={styles.title}>Avisos</Text>
       {warnings.map((warning) => (
         <Text key={warning.code} style={styles.warning}>
           {warningText(warning, artworksById)}
