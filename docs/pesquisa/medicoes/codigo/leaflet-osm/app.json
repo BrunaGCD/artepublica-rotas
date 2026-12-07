@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "medicoes-leaflet-osm",
+    "slug": "medicoes-leaflet-osm",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": ["expo-router"]
+  }
+}

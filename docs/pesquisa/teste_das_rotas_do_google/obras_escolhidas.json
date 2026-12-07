@@ -1,0 +1,69 @@
+{
+  "candidatas": 321,
+  "escolhidas": [
+    {
+      "id": 1,
+      "titulo": "Coronel Assunção",
+      "bairro": "Gamboa",
+      "endereco": "Praça Coronel Assunção- Praça da Harmonia",
+      "latitude": -22.895707,
+      "longitude": -43.1912978
+    },
+    {
+      "id": 2,
+      "titulo": "Fonte da Criança",
+      "bairro": "Santo Cristo",
+      "endereco": "Largo do Santo Cristo",
+      "latitude": -22.899398,
+      "longitude": -43.201561
+    },
+    {
+      "id": 3,
+      "titulo": "Nossa Senhora da Imaculada Conceição",
+      "bairro": "Saúde",
+      "endereco": "Praça Major Valô",
+      "latitude": -22.898852,
+      "longitude": -43.183123
+    },
+    {
+      "id": 9,
+      "titulo": "Bernardo Pereira de Vasconcelos",
+      "bairro": "Centro",
+      "endereco": "Avenida Passos com Avenida Marechal Floriano",
+      "latitude": -22.90198,
+      "longitude": -43.184362
+    }
+  ],
+  "distancias": [
+    {
+      "de": 1,
+      "para": 2,
+      "metros_em_linha_reta": 1129
+    },
+    {
+      "de": 1,
+      "para": 3,
+      "metros_em_linha_reta": 907
+    },
+    {
+      "de": 1,
+      "para": 9,
+      "metros_em_linha_reta": 996
+    },
+    {
+      "de": 2,
+      "para": 3,
+      "metros_em_linha_reta": 1890
+    },
+    {
+      "de": 2,
+      "para": 9,
+      "metros_em_linha_reta": 1785
+    },
+    {
+      "de": 3,
+      "para": 9,
+      "metros_em_linha_reta": 370
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Tipo de cobrança por ação (10 obras): {"manualPreview":{"sku":"Essentials","requests":1},"optimizedComparison":{"sku":"Pro","requests":3},"unorderedPreview":{"sku":"Pro","requests":1},"manualUse":{"sku":"Essentials","requests":1},"unorderedUse":{"sku":"Pro","requests":1}}
+Tipo de cobrança por ação (25 obras): {"manualPreview":{"sku":"Pro","requests":1},"optimizedComparison":{"sku":"Pro","requests":3},"unorderedPreview":{"sku":"Pro","requests":1},"manualUse":{"sku":"Pro","requests":1},"unorderedUse":{"sku":"Pro","requests":1}}
+11 obras: prévia do manual Essentials, uso do manual Essentials
+12 obras: prévia do manual Essentials, uso do manual Pro
+13 obras: prévia do manual Pro, uso do manual Pro
+Com as regras, 10 obras (1 prévia e 1 comparação por montagem): Essentials 600, Pro 800 | com a cota grátis: US$ 0.00 | sem a cota: US$ 11.00
+Sem as regras, 10 obras (prévia e comparação a cada uma de 20 mudanças): Essentials 2500, Pro 6500 | com a cota grátis: US$ 15.00 | sem a cota: US$ 77.50
+Com as regras, 25 obras (1 prévia e 1 comparação por montagem): Essentials 0, Pro 1400 | com a cota grátis: US$ 0.00 | sem a cota: US$ 14.00
+Sem as regras, 25 obras (prévia e comparação a cada uma de 20 mudanças): Essentials 0, Pro 9000 | com a cota grátis: US$ 40.00 | sem a cota: US$ 90.00
+1 pedido Essentials depois da cota: US$ 0.005
+1 pedido Pro depois da cota: US$ 0.010
+1 pedido Enterprise depois da cota: US$ 0.015
+1 comparação (3 pedidos Pro) depois da cota: US$ 0.030
+Comparações que cabem na cota Pro, se nada mais usar Pro: 1666

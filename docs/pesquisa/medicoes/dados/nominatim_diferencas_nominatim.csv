@@ -1,0 +1,32 @@
+# Diferenças calculadas com dados © colaboradores do OpenStreetMap, disponíveis sob a ODbL: https://www.openstreetmap.org/copyright
+id,titulo,consulta,situacao,diferenca_m,categoria,tipo
+11,Francisco Pereira Passos,"Avenida Presidente Vargas com Avenida Rio Branco, Centro, Rio de Janeiro, RJ, Brasil",sem resultado,,,
+12,Machado de Assis,"Avenida Presidente Wilson, 203-ABL, Centro, Rio de Janeiro, RJ, Brasil",sem resultado,,,
+13,Ritmo,"Avenida Presidente Antonio Carlos, 104, Centro, Rio de Janeiro, RJ, Brasil",com resultado,347.7,highway,primary
+15,Grande Quadrado Vermelho,"Avenida República do Paraguai, Centro, Rio de Janeiro, RJ, Brasil",com resultado,48.3,highway,primary
+21,Carlos Gomes,"Avenida Treze de Maio, Centro, Rio de Janeiro, RJ, Brasil",com resultado,70.9,highway,residential
+25,Paulo de Frontin,"Cinelândia, Centro, Rio de Janeiro, RJ, Brasil",com resultado,62.5,railway,station
+37,General Santander,"Avenida Rio Branco com Avenida Presidente Wilson, Centro, Rio de Janeiro, RJ, Brasil",sem resultado,,,
+42,Liberdade,"Praça Tiradentes, Centro, Rio de Janeiro, RJ, Brasil",com resultado,44.9,place,square
+46,Dom Pedro I,"Praça Tiradentes, Centro, Rio de Janeiro, RJ, Brasil",com resultado,54.1,place,square
+52,Catulo da Paixão Cearense,"Praça Mahatma Gandhi, Centro, Rio de Janeiro, RJ, Brasil",com resultado,71.1,leisure,park
+55,Ashbel Green Simenton e Helen,"Rua Silva Jardim, 87, Centro, Rio de Janeiro, RJ, Brasil",com resultado,63.9,highway,primary
+57,Barão de Mauá,"Praça Mauá, Centro, Rio de Janeiro, RJ, Brasil",com resultado,93.5,leisure,park
+69,Rodolfo Bernardelli,"Passeio Público, Centro, Rio de Janeiro, RJ, Brasil",com resultado,83.2,leisure,park
+72,A Paz,"Praça 22 de Abril, Centro, Rio de Janeiro, RJ, Brasil",com resultado,78.5,leisure,park
+75,Barão de Ladário,"Praça Barão de Ladário, Centro, Rio de Janeiro, RJ, Brasil",com resultado,28.5,highway,pedestrian
+86,Victor Meirelles,"Passeio Público, Centro, Rio de Janeiro, RJ, Brasil",com resultado,84.1,leisure,park
+88,Castro Alves,"Passeio Público, Centro, Rio de Janeiro, RJ, Brasil",com resultado,27.6,leisure,park
+89,Ferreira de Araújo,"Passeio Público, Centro, Rio de Janeiro, RJ, Brasil",com resultado,57.1,leisure,park
+100,Alegoria da Musica,"Rua Heitor de Melo, Centro, Rio de Janeiro, RJ, Brasil",com resultado,16.4,highway,service
+104,Francisco Mignone,"Rua do Passeio, 98, Centro, Rio de Janeiro, RJ, Brasil",com resultado,478.9,highway,tertiary
+107,Monumento à Juventude,"Avenida Graça Aranha, Centro, Rio de Janeiro, RJ, Brasil",com resultado,142.9,highway,primary
+112,Dom João VI,"Praça XV, Centro, Rio de Janeiro, RJ, Brasil",com resultado,68.2,highway,pedestrian
+116,Reverando Mathathias Gomes,"Rua Silva Jardim, 87, Centro, Rio de Janeiro, RJ, Brasil",com resultado,42.7,highway,primary
+397,João Paulo II,"Avenida República do Chile, 245, Centro, Rio de Janeiro, RJ, Brasil",com resultado,143.2,amenity,place_of_worship
+459,Candido de Oliveira,"Largo do Caco, Centro, Rio de Janeiro, RJ, Brasil",com resultado,22.9,place,square
+460,Sebastião Leme,"Praça Cardeal Leme, Centro, Rio de Janeiro, RJ, Brasil",sem resultado,,,
+465,Lima Barreto do Centro,"Rua do Lavradio, Centro, Rio de Janeiro, RJ, Brasil",com resultado,100.4,highway,tertiary
+467,Gabriel Habib,"Rua Buenos Aires, Centro, Rio de Janeiro, RJ, Brasil",com resultado,857.9,highway,residential
+473,Pax (Paz),"Praça Marechal Floriano, Centro, Rio de Janeiro, RJ, Brasil",com resultado,37327.2,place,square
+494,Obelisco,"Avenida Rio Branco, Centro, Rio de Janeiro, RJ, Brasil",com resultado,1153.0,highway,primary

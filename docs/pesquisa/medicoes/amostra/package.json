@@ -1,0 +1,11 @@
+{
+  "name": "medicoes-amostra",
+  "private": true,
+  "description": "Monta a amostra de obras e os pares de rotas a partir dos dados do site",
+  "scripts": {
+    "amostra": "node montar_amostra.cjs"
+  },
+  "dependencies": {
+    "typescript": "6.0.3"
+  }
+}

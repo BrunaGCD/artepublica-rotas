@@ -1,0 +1,773 @@
+{
+  "site": {
+    "commit": "2c30e6903f22c6fd18cb089c92792f1b8ef165b5",
+    "mudancas_antes": "",
+    "mudancas_depois": "",
+    "arquivo": "assets/data/heritages.ts"
+  },
+  "regra": {
+    "semente": 42,
+    "sorteio": "mulberry32 com a semente, embaralhamento de Fisher-Yates sobre a lista em ordem de ID, ficam os primeiros",
+    "tamanho_maximo": 30,
+    "tamanho_minimo_para_medir": 10,
+    "bairro": "o bairro com mais obras depois de todos os filtros; empate pela ordem alfabética",
+    "pares": "todos os pares da amostra com 300 m a 2000 m em linha reta, menor ID como origem, em ordem de ID, sorteados com a mesma semente"
+  },
+  "filtros": [
+    {
+      "filtro": "Status igual a 'Permanece em espaço público'",
+      "antes": 504,
+      "sairam": 52,
+      "ficaram": 452,
+      "ids_que_sairam": [
+        6,
+        24,
+        31,
+        45,
+        51,
+        61,
+        63,
+        65,
+        74,
+        82,
+        84,
+        85,
+        93,
+        102,
+        103,
+        105,
+        108,
+        109,
+        114,
+        115,
+        117,
+        119,
+        122,
+        133,
+        171,
+        181,
+        182,
+        185,
+        191,
+        198,
+        216,
+        238,
+        246,
+        271,
+        299,
+        300,
+        301,
+        302,
+        348,
+        358,
+        364,
+        374,
+        375,
+        377,
+        378,
+        383,
+        396,
+        410,
+        413,
+        423,
+        490,
+        499
+      ]
+    },
+    {
+      "filtro": "sem Removal nem Relocation marcados como true",
+      "antes": 452,
+      "sairam": 0,
+      "ficaram": 452,
+      "ids_que_sairam": []
+    },
+    {
+      "filtro": "coordenada válida na leitura rigorosa",
+      "antes": 452,
+      "sairam": 2,
+      "ficaram": 450,
+      "ids_que_sairam": [
+        239,
+        409
+      ]
+    },
+    {
+      "filtro": "com endereço preenchido",
+      "antes": 450,
+      "sairam": 0,
+      "ficaram": 450,
+      "ids_que_sairam": []
+    },
+    {
+      "filtro": "endereço que não é de depósito",
+      "antes": 450,
+      "sairam": 1,
+      "ficaram": 449,
+      "ids_que_sairam": [
+        254
+      ]
+    },
+    {
+      "filtro": "endereço sem palavras de moradia (casa, residência, apartamento, condomínio)",
+      "antes": 449,
+      "sairam": 0,
+      "ficaram": 449,
+      "ids_que_sairam": []
+    },
+    {
+      "filtro": "mesma coordenada de outra obra: fica só a de menor ID",
+      "antes": 449,
+      "sairam": 91,
+      "ficaram": 358,
+      "ids_que_sairam": [
+        26,
+        34,
+        35,
+        53,
+        77,
+        90,
+        124,
+        128,
+        129,
+        130,
+        137,
+        143,
+        184,
+        189,
+        207,
+        208,
+        209,
+        221,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        241,
+        250,
+        252,
+        255,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        268,
+        269,
+        270,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        289,
+        290,
+        291,
+        292,
+        309,
+        310,
+        311,
+        332,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        351,
+        365,
+        368,
+        370,
+        388,
+        400,
+        404,
+        406,
+        428,
+        429,
+        444,
+        474,
+        476,
+        477,
+        478,
+        492,
+        500
+      ]
+    }
+  ],
+  "obras_depois_dos_filtros": 358,
+  "obras_por_bairro": [
+    {
+      "bairro": "Centro",
+      "obras": 102
+    },
+    {
+      "bairro": "Glória",
+      "obras": 25
+    },
+    {
+      "bairro": "Botafogo",
+      "obras": 21
+    },
+    {
+      "bairro": "Copacabana",
+      "obras": 15
+    },
+    {
+      "bairro": "Tijuca",
+      "obras": 14
+    },
+    {
+      "bairro": "Ipanema",
+      "obras": 13
+    },
+    {
+      "bairro": "São Cristóvão",
+      "obras": 12
+    },
+    {
+      "bairro": "Lagoa",
+      "obras": 11
+    },
+    {
+      "bairro": "Barra da Tijuca",
+      "obras": 9
+    },
+    {
+      "bairro": "Gávea",
+      "obras": 9
+    },
+    {
+      "bairro": "Urca",
+      "obras": 9
+    },
+    {
+      "bairro": "Leblon",
+      "obras": 8
+    },
+    {
+      "bairro": "Humaitá",
+      "obras": 7
+    },
+    {
+      "bairro": "Vila Isabel",
+      "obras": 7
+    },
+    {
+      "bairro": "Alto da Boa Vista",
+      "obras": 6
+    },
+    {
+      "bairro": "Campo Grande",
+      "obras": 6
+    },
+    {
+      "bairro": "Catete",
+      "obras": 6
+    },
+    {
+      "bairro": "Ilha do Governador",
+      "obras": 6
+    },
+    {
+      "bairro": "Leme",
+      "obras": 6
+    },
+    {
+      "bairro": "Jardim Botânico",
+      "obras": 5
+    },
+    {
+      "bairro": "Benfica",
+      "obras": 4
+    },
+    {
+      "bairro": "Bonsucesso",
+      "obras": 4
+    },
+    {
+      "bairro": "Cidade Nova",
+      "obras": 4
+    },
+    {
+      "bairro": "Jacarepaguá",
+      "obras": 4
+    },
+    {
+      "bairro": "Paquetá",
+      "obras": 4
+    },
+    {
+      "bairro": "Vila Militar",
+      "obras": 4
+    },
+    {
+      "bairro": "Bairro Peixoto",
+      "obras": 3
+    },
+    {
+      "bairro": "Flamengo",
+      "obras": 3
+    },
+    {
+      "bairro": "Laranjeiras",
+      "obras": 3
+    },
+    {
+      "bairro": "Cachambi",
+      "obras": 2
+    },
+    {
+      "bairro": "Cidade Universitária",
+      "obras": 2
+    },
+    {
+      "bairro": "Gamboa",
+      "obras": 2
+    },
+    {
+      "bairro": "Lapa",
+      "obras": 2
+    },
+    {
+      "bairro": "Caju",
+      "obras": 1
+    },
+    {
+      "bairro": "Cordovil",
+      "obras": 1
+    },
+    {
+      "bairro": "Cosme Velho",
+      "obras": 1
+    },
+    {
+      "bairro": "Engenho de Dentro",
+      "obras": 1
+    },
+    {
+      "bairro": "Irajá",
+      "obras": 1
+    },
+    {
+      "bairro": "Madureira",
+      "obras": 1
+    },
+    {
+      "bairro": "Mangueira",
+      "obras": 1
+    },
+    {
+      "bairro": "Maracanã",
+      "obras": 1
+    },
+    {
+      "bairro": "Méier",
+      "obras": 1
+    },
+    {
+      "bairro": "Penha",
+      "obras": 1
+    },
+    {
+      "bairro": "Recreio dos Bandeirantes",
+      "obras": 1
+    },
+    {
+      "bairro": "Riachuelo",
+      "obras": 1
+    },
+    {
+      "bairro": "Rio Comprido",
+      "obras": 1
+    },
+    {
+      "bairro": "Rocha Miranda",
+      "obras": 1
+    },
+    {
+      "bairro": "Santa Cruz",
+      "obras": 1
+    },
+    {
+      "bairro": "Santo Cristo",
+      "obras": 1
+    },
+    {
+      "bairro": "São Conrado",
+      "obras": 1
+    },
+    {
+      "bairro": "Saúde",
+      "obras": 1
+    },
+    {
+      "bairro": "Usina",
+      "obras": 1
+    },
+    {
+      "bairro": "Vicente de Carvalho",
+      "obras": 1
+    }
+  ],
+  "bairro_escolhido": "Centro",
+  "obras_no_bairro": 102,
+  "medicoes_a_b_c_podem_ser_feitas": true,
+  "amostra_ids": [
+    11,
+    12,
+    13,
+    15,
+    21,
+    25,
+    37,
+    42,
+    46,
+    52,
+    55,
+    57,
+    69,
+    72,
+    75,
+    86,
+    88,
+    89,
+    100,
+    104,
+    107,
+    112,
+    116,
+    397,
+    459,
+    460,
+    465,
+    467,
+    473,
+    494
+  ],
+  "amostra": [
+    {
+      "id": 11,
+      "titulo": "Francisco Pereira Passos",
+      "bairro": "Centro",
+      "endereco": "Avenida Presidente Vargas com Avenida Rio Branco",
+      "latitude": "-22.901197",
+      "longitude": "-43.178895"
+    },
+    {
+      "id": 12,
+      "titulo": "Machado de Assis",
+      "bairro": "Centro",
+      "endereco": "Avenida Presidente Wilson, 203-ABL",
+      "latitude": "-22.910646",
+      "longitude": "-43.1728122"
+    },
+    {
+      "id": 13,
+      "titulo": "Ritmo",
+      "bairro": "Centro",
+      "endereco": "Avenida Presidente Antonio Carlos, 104",
+      "latitude": "-22.909945",
+      "longitude": "-43.172403"
+    },
+    {
+      "id": 15,
+      "titulo": "Grande Quadrado Vermelho",
+      "bairro": "Centro",
+      "endereco": "Avenida República do Paraguai",
+      "latitude": "-22.907512",
+      "longitude": "-43.180963"
+    },
+    {
+      "id": 21,
+      "titulo": "Carlos Gomes",
+      "bairro": "Centro",
+      "endereco": "Avenida Treze de Maio",
+      "latitude": "-22.909463",
+      "longitude": "-43.176623"
+    },
+    {
+      "id": 25,
+      "titulo": "Paulo de Frontin",
+      "bairro": "Centro",
+      "endereco": "Cinelândia",
+      "latitude": "-22.9114573",
+      "longitude": "-43.1757271"
+    },
+    {
+      "id": 37,
+      "titulo": "General Santander",
+      "bairro": "Centro",
+      "endereco": "Avenida Rio Branco com Avenida Presidente Wilson",
+      "latitude": "-22.912566",
+      "longitude": "-43.174678"
+    },
+    {
+      "id": 42,
+      "titulo": "Liberdade",
+      "bairro": "Centro",
+      "endereco": "Praça Tiradentes",
+      "latitude": "-22.907154",
+      "longitude": "-43.183231"
+    },
+    {
+      "id": 46,
+      "titulo": "Dom Pedro I",
+      "bairro": "Centro",
+      "endereco": "Praça Tiradentes",
+      "latitude": "-22.9065327",
+      "longitude": "-43.182986"
+    },
+    {
+      "id": 52,
+      "titulo": "Catulo da Paixão Cearense",
+      "bairro": "Centro",
+      "endereco": "Praça Mahatma Gandhi",
+      "latitude": "-22.9119411",
+      "longitude": "-43.1751653"
+    },
+    {
+      "id": 55,
+      "titulo": "Ashbel Green Simenton e Helen",
+      "bairro": "Centro",
+      "endereco": "Rua Silva Jardim, 87",
+      "latitude": "-22.907639",
+      "longitude": "-43.1814216"
+    },
+    {
+      "id": 57,
+      "titulo": "Barão de Mauá",
+      "bairro": "Centro",
+      "endereco": "Praça Mauá",
+      "latitude": "-22.8960957",
+      "longitude": "-43.180201"
+    },
+    {
+      "id": 69,
+      "titulo": "Rodolfo Bernardelli",
+      "bairro": "Centro",
+      "endereco": "Passeio Público",
+      "latitude": "-22.9125871",
+      "longitude": "-43.176523"
+    },
+    {
+      "id": 72,
+      "titulo": "A Paz",
+      "bairro": "Centro",
+      "endereco": "Praça 22 de Abril",
+      "latitude": "-22.9106088",
+      "longitude": "-43.1685749"
+    },
+    {
+      "id": 75,
+      "titulo": "Barão de Ladário",
+      "bairro": "Centro",
+      "endereco": "Praça Barão de Ladário",
+      "latitude": "-22.8990329",
+      "longitude": "-43.1767519"
+    },
+    {
+      "id": 86,
+      "titulo": "Victor Meirelles",
+      "bairro": "Centro",
+      "endereco": "Passeio Público",
+      "latitude": "-22.9137417",
+      "longitude": "-43.1772696"
+    },
+    {
+      "id": 88,
+      "titulo": "Castro Alves",
+      "bairro": "Centro",
+      "endereco": "Passeio Público",
+      "latitude": "-22.9132919",
+      "longitude": "-43.1763128"
+    },
+    {
+      "id": 89,
+      "titulo": "Ferreira de Araújo",
+      "bairro": "Centro",
+      "endereco": "Passeio Público",
+      "latitude": "-22.913711",
+      "longitude": "-43.1769561"
+    },
+    {
+      "id": 100,
+      "titulo": "Alegoria da Musica",
+      "bairro": "Centro",
+      "endereco": "Rua Heitor de Melo",
+      "latitude": "-22.908402",
+      "longitude": "-43.175969"
+    },
+    {
+      "id": 104,
+      "titulo": "Francisco Mignone",
+      "bairro": "Centro",
+      "endereco": "Rua do Passeio, 98",
+      "latitude": "-22.9135478",
+      "longitude": "-43.1803599"
+    },
+    {
+      "id": 107,
+      "titulo": "Monumento à Juventude",
+      "bairro": "Centro",
+      "endereco": "Avenida Graça Aranha",
+      "latitude": "-22.9097733",
+      "longitude": "-43.1740579"
+    },
+    {
+      "id": 112,
+      "titulo": "Dom João VI",
+      "bairro": "Centro",
+      "endereco": "Praça XV",
+      "latitude": "-22.9023544",
+      "longitude": "-43.1727947"
+    },
+    {
+      "id": 116,
+      "titulo": "Reverando Mathathias Gomes",
+      "bairro": "Centro",
+      "endereco": "Rua Silva Jardim, 87",
+      "latitude": "-22.9075127",
+      "longitude": "-43.1816077"
+    },
+    {
+      "id": 397,
+      "titulo": "João Paulo II",
+      "bairro": "Centro",
+      "endereco": "Avenida República do Chile, 245",
+      "latitude": "-22.909576",
+      "longitude": "-43.1811314"
+    },
+    {
+      "id": 459,
+      "titulo": "Candido de Oliveira",
+      "bairro": "Centro",
+      "endereco": "Largo do Caco",
+      "latitude": "-22.9073659",
+      "longitude": "-43.1904433"
+    },
+    {
+      "id": 460,
+      "titulo": "Sebastião Leme",
+      "bairro": "Centro",
+      "endereco": "Praça Cardeal Leme",
+      "latitude": "-22.9077046",
+      "longitude": "-43.1941086"
+    },
+    {
+      "id": 465,
+      "titulo": "Lima Barreto do Centro",
+      "bairro": "Centro",
+      "endereco": "Rua do Lavradio",
+      "latitude": "-22.9111016",
+      "longitude": "-43.1826368"
+    },
+    {
+      "id": 467,
+      "titulo": "Gabriel Habib",
+      "bairro": "Centro",
+      "endereco": "Rua Buenos Aires",
+      "latitude": "-22.9052872",
+      "longitude": "-43.185118"
+    },
+    {
+      "id": 473,
+      "titulo": "Pax (Paz)",
+      "bairro": "Centro",
+      "endereco": "Praça Marechal Floriano",
+      "latitude": "-22.9099245",
+      "longitude": "-43.1763903"
+    },
+    {
+      "id": 494,
+      "titulo": "Obelisco",
+      "bairro": "Centro",
+      "endereco": "Avenida Rio Branco",
+      "latitude": "-22.912687",
+      "longitude": "-43.174773"
+    }
+  ],
+  "pares_possiveis": 364,
+  "medicao_b_pode_ser_feita": true,
+  "pares": [
+    {
+      "codigo": "P01",
+      "origem": 459,
+      "destino": 473,
+      "distancia_em_linha_reta_m": 1467
+    },
+    {
+      "codigo": "P02",
+      "origem": 89,
+      "destino": 116,
+      "distancia_em_linha_reta_m": 838
+    },
+    {
+      "codigo": "P03",
+      "origem": 11,
+      "destino": 21,
+      "distancia_em_linha_reta_m": 948
+    },
+    {
+      "codigo": "P04",
+      "origem": 104,
+      "destino": 116,
+      "distancia_em_linha_reta_m": 683
+    },
+    {
+      "codigo": "P05",
+      "origem": 25,
+      "destino": 57,
+      "distancia_em_linha_reta_m": 1769
+    },
+    {
+      "codigo": "P06",
+      "origem": 13,
+      "destino": 104,
+      "distancia_em_linha_reta_m": 908
+    },
+    {
+      "codigo": "P07",
+      "origem": 89,
+      "destino": 460,
+      "distancia_em_linha_reta_m": 1879
+    },
+    {
+      "codigo": "P08",
+      "origem": 37,
+      "destino": 107,
+      "distancia_em_linha_reta_m": 317
+    },
+    {
+      "codigo": "P09",
+      "origem": 100,
+      "destino": 465,
+      "distancia_em_linha_reta_m": 746
+    },
+    {
+      "codigo": "P10",
+      "origem": 72,
+      "destino": 107,
+      "distancia_em_linha_reta_m": 569
+    }
+  ]
+}

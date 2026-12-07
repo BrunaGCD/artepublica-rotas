@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medição A: início</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+  button { font-size: 1.1rem; padding: 12px 20px; }
+  .aviso { color: #555; }
+</style>
+</head>
+<body>
+<h1 id="titulo">Medição A</h1>
+<p>Aparelho: <select id="aparelho"><option value="computador">computador</option><option value="celular">celular</option></select></p>
+<p id="andamento">carregando...</p>
+<p id="pausa" style="display: none"><strong>Pausa:</strong> pare aqui, desligue este servidor e faça todas as aberturas do Leaflet no computador. Depois, ligue este de novo e marque: <label><input type="checkbox" id="continuar"> já terminei o Leaflet</label></p>
+<p><button id="abrir" disabled>Abrir a próxima</button> <span id="espera"></span></p>
+<p class="aviso">Cada clique abre uma aba nova. Deixe a aba na frente até aparecer "registrado", depois feche. Não recarregue a página do mapa e não mexa no mapa.</p>
+<script>
+  // Página sem mapa: só mostra o andamento e libera o botão 30 s depois do último registro.
+  const waitInMs = 30000;                                                 // intervalo mínimo entre aberturas
+  const deviceSelect = document.getElementById('aparelho');               // computador ou celular
+  const openButton = document.getElementById('abrir');                    // abre a próxima aba
+  if (/Android|iPhone/i.test(navigator.userAgent)) deviceSelect.value = 'celular';   // só um palpite inicial, dá para trocar
+
+  async function refreshProgress() {
+    const state = await (await fetch('/estado')).json();                  // quantas aberturas o servidor já gravou
+    const device = deviceSelect.value;                                    // aparelho escolhido agora
+    const done = state.feitas[device] ?? 0;                               // feitas neste aparelho
+    const planned = state.planejadas[device];                             // previstas no protocolo
+    document.getElementById('titulo').textContent = `Medição A: ${state.servico}`;
+    const pausePoint = (state.pausa ?? {})[device];                       // no Google, o computador para no meio para o Leaflet entrar
+    const isPaused = pausePoint === done && !document.getElementById('continuar').checked;   // só segue depois de marcar "continuar"
+    document.getElementById('pausa').style.display = pausePoint === done ? 'block' : 'none';
+    document.getElementById('andamento').textContent = `${device}: ${done} de ${planned} aberturas feitas.` + (done >= planned ? ' Este aparelho terminou.' : '');
+
+    const lastTime = state.ultimo_registro ? new Date(state.ultimo_registro).getTime() : 0;   // zero quer dizer nenhuma ainda
+    const remainingInMs = Math.max(0, lastTime + waitInMs - Date.now());  // quanto falta para liberar
+    openButton.disabled = remainingInMs > 0 || done >= planned || isPaused;   // espera os 30 s, para na pausa e no total previsto
+    document.getElementById('espera').textContent = remainingInMs > 0 ? `libera em ${Math.ceil(remainingInMs / 1000)} s` : '';
+  }
+
+  openButton.addEventListener('click', () => {
+    window.open(`/?aparelho=${deviceSelect.value}`, '_blank');            // aba nova, aberta pelo clique da pessoa
+    openButton.disabled = true;                                           // evita dois cliques seguidos
+  });
+  deviceSelect.addEventListener('change', refreshProgress);
+  setInterval(refreshProgress, 1000);                                     // atualiza o andamento e a contagem dos 30 s
+  refreshProgress();
+</script>
+</body>
+</html>

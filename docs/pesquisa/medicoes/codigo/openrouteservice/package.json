@@ -1,0 +1,9 @@
+{
+  "name": "medicoes-openrouteservice",
+  "private": true,
+  "type": "module",
+  "description": "Medição B: tempo para calcular a rota a pé no openrouteservice",
+  "scripts": {
+    "medir": "node medir_rotas.mts"
+  }
+}

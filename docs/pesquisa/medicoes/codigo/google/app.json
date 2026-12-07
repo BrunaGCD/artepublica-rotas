@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "medicoes-google",
+    "slug": "medicoes-google",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

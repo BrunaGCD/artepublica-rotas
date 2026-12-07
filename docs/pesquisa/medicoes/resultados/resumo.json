@@ -1,0 +1,207 @@
+{
+  "quartis": "interpolação linear entre posições (R tipo 7, padrão do NumPy)",
+  "abrir_o_mapa": [
+    {
+      "servico": "google",
+      "aparelho": "computador",
+      "aberturas_normais": 10,
+      "falhas": 0,
+      "descartadas": 0,
+      "motivos": [],
+      "inicial_ms": "897.2",
+      "inicial_resultado": "valida",
+      "tempos_validos_ms": {
+        "quantidade": 10,
+        "minimo": 703.8,
+        "primeiro_quartil": 731.9,
+        "mediana": 812.1,
+        "terceiro_quartil": 846.8,
+        "maximo": 887.5
+      },
+      "areas_do_mapa": [
+        "1280x720"
+      ]
+    },
+    {
+      "servico": "google",
+      "aparelho": "celular",
+      "aberturas_normais": 5,
+      "falhas": 0,
+      "descartadas": 0,
+      "motivos": [],
+      "inicial_ms": "2706.4",
+      "inicial_resultado": "valida",
+      "tempos_validos_ms": {
+        "quantidade": 5,
+        "minimo": 1807.3,
+        "primeiro_quartil": 1838.8,
+        "mediana": 2176.8,
+        "terceiro_quartil": 3688.2,
+        "maximo": 3751.9
+      },
+      "areas_do_mapa": [
+        "395x720"
+      ]
+    },
+    {
+      "servico": "leaflet-osm",
+      "aparelho": "computador",
+      "aberturas_normais": 10,
+      "falhas": 0,
+      "descartadas": 0,
+      "motivos": [],
+      "inicial_ms": "537.0",
+      "inicial_resultado": "valida",
+      "tempos_validos_ms": {
+        "quantidade": 10,
+        "minimo": 160.1,
+        "primeiro_quartil": 261.6,
+        "mediana": 278.8,
+        "terceiro_quartil": 289.4,
+        "maximo": 399.7
+      },
+      "areas_do_mapa": [
+        "1280x720"
+      ]
+    },
+    {
+      "servico": "leaflet-osm",
+      "aparelho": "celular",
+      "aberturas_normais": 5,
+      "falhas": 0,
+      "descartadas": 0,
+      "motivos": [],
+      "inicial_ms": "2184.3",
+      "inicial_resultado": "valida",
+      "tempos_validos_ms": {
+        "quantidade": 5,
+        "minimo": 1099.7,
+        "primeiro_quartil": 1252.6,
+        "mediana": 1272.1,
+        "terceiro_quartil": 1515.9,
+        "maximo": 1716.5
+      },
+      "areas_do_mapa": [
+        "395x720"
+      ]
+    }
+  ],
+  "calcular_a_rota": [
+    {
+      "servico": "google",
+      "teste_inicial": [
+        "sucesso, HTTP 200, 266.7 ms "
+      ],
+      "pedidos": 50,
+      "sucessos": 50,
+      "falhas": 0,
+      "motivos_das_falhas": [],
+      "tempos_ms": {
+        "quantidade": 50,
+        "minimo": 135.1,
+        "primeiro_quartil": 146.6,
+        "mediana": 155.2,
+        "terceiro_quartil": 172.1,
+        "maximo": 563
+      },
+      "bytes": {
+        "quantidade": 50,
+        "minimo": 133,
+        "primeiro_quartil": 179,
+        "mediana": 206.5,
+        "terceiro_quartil": 262,
+        "maximo": 312
+      }
+    },
+    {
+      "servico": "openrouteservice",
+      "teste_inicial": [
+        "sucesso, HTTP 200, 719.9 ms "
+      ],
+      "pedidos": 50,
+      "sucessos": 50,
+      "falhas": 0,
+      "motivos_das_falhas": [],
+      "tempos_ms": {
+        "quantidade": 50,
+        "minimo": 676.7,
+        "primeiro_quartil": 686.3,
+        "mediana": 692.7,
+        "terceiro_quartil": 704.1,
+        "maximo": 774.8
+      },
+      "bytes": {
+        "quantidade": 50,
+        "minimo": 913,
+        "primeiro_quartil": 971,
+        "mediana": 998.5,
+        "terceiro_quartil": 1067,
+        "maximo": 1135
+      }
+    }
+  ],
+  "diferenca_das_coordenadas": {
+    "obras": 30,
+    "com_resultado": 26,
+    "sem_resultado": [
+      11,
+      12,
+      37,
+      460
+    ],
+    "nao_pedidas_ou_falha": [],
+    "diferencas_m": {
+      "quantidade": 26,
+      "minimo": 16.4,
+      "primeiro_quartil": 49.8,
+      "mediana": 71,
+      "terceiro_quartil": 132.3,
+      "maximo": 37327.2
+    },
+    "acima_de_300_m": [
+      "13 (347.7 m, highway/primary)",
+      "104 (478.9 m, highway/tertiary)",
+      "467 (857.9 m, highway/residential)",
+      "473 (37327.2 m, place/square)",
+      "494 (1153.0 m, highway/primary)"
+    ],
+    "tipos_encontrados": [
+      [
+        "leisure/park",
+        7
+      ],
+      [
+        "highway/primary",
+        6
+      ],
+      [
+        "place/square",
+        4
+      ],
+      [
+        "highway/residential",
+        2
+      ],
+      [
+        "highway/pedestrian",
+        2
+      ],
+      [
+        "highway/tertiary",
+        2
+      ],
+      [
+        "railway/station",
+        1
+      ],
+      [
+        "highway/service",
+        1
+      ],
+      [
+        "amenity/place_of_worship",
+        1
+      ]
+    ]
+  }
+}

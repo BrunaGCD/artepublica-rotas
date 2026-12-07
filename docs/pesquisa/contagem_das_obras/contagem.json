@@ -1,0 +1,1539 @@
+{
+  "criterios": {
+    "caixa_do_rio": {
+      "minLatitude": -23.15,
+      "maxLatitude": -22.7,
+      "minLongitude": -43.85,
+      "maxLongitude": -43.05
+    },
+    "status_de_removida": [
+      "Removida do espaço público",
+      "Removido do espaço público"
+    ],
+    "status_de_transferida": "Transferida",
+    "status_de_furtada": "Furtada",
+    "status_de_permanece": "Permanece em espaço público"
+  },
+  "total_de_obras": 504,
+  "ids": {
+    "obras_sem_id": 0,
+    "ids_diferentes": 504,
+    "ids_repetidos": [],
+    "menor": 1,
+    "maior": 504,
+    "numeros_pulados_na_sequencia": []
+  },
+  "coordenadas": {
+    "campos_existem": 504,
+    "com_texto_nos_dois_campos": 504,
+    "sem_texto_nos_dois_campos": 0,
+    "so_um_campo_com_texto": [],
+    "validas_com_Number": 500,
+    "invalidas_com_Number": [
+      {
+        "id": 239,
+        "titulo": "Mario Pedrosa",
+        "bairro": "Ipanema",
+        "latitude": "-22.9842363",
+        "longitude": "-22.9842363",
+        "status": "Permanece em espaço público",
+        "problemas": [
+          "longe do Rio (fora da caixa do script)"
+        ]
+      },
+      {
+        "id": 358,
+        "titulo": "Alfredo Agache",
+        "bairro": "Glória",
+        "latitude": "-22.916358",
+        "longitude": "-43.177946,17",
+        "status": "Transferida",
+        "problemas": [
+          "texto que não vira número"
+        ]
+      },
+      {
+        "id": 364,
+        "titulo": "Cândido Mendes",
+        "bairro": "Glória",
+        "latitude": "-22.916358",
+        "longitude": "-43.177946,17",
+        "status": "Transferida",
+        "problemas": [
+          "texto que não vira número"
+        ]
+      },
+      {
+        "id": 409,
+        "titulo": "Carniça",
+        "bairro": "Barra da Tijuca",
+        "latitude": "-23.0069404",
+        "longitude": "-23.0069404",
+        "status": "Permanece em espaço público",
+        "problemas": [
+          "longe do Rio (fora da caixa do script)"
+        ]
+      }
+    ],
+    "validas_com_parseFloat": 502,
+    "invalidas_com_parseFloat": [
+      {
+        "id": 239,
+        "titulo": "Mario Pedrosa",
+        "bairro": "Ipanema",
+        "latitude": "-22.9842363",
+        "longitude": "-22.9842363",
+        "status": "Permanece em espaço público",
+        "problemas": [
+          "longe do Rio (fora da caixa do script)"
+        ]
+      },
+      {
+        "id": 409,
+        "titulo": "Carniça",
+        "bairro": "Barra da Tijuca",
+        "latitude": "-23.0069404",
+        "longitude": "-23.0069404",
+        "status": "Permanece em espaço público",
+        "problemas": [
+          "longe do Rio (fora da caixa do script)"
+        ]
+      }
+    ],
+    "com_espaco_sobrando": [
+      {
+        "id": 7,
+        "titulo": "Buarque de Macedo",
+        "bairro": "Centro",
+        "latitude": "-22.910434",
+        "longitude": " -43.169182",
+        "status": "Permanece em espaço público"
+      },
+      {
+        "id": 41,
+        "titulo": "União",
+        "bairro": "Centro",
+        "latitude": "-22.906880",
+        "longitude": " -43.182298",
+        "status": "Permanece em espaço público"
+      }
+    ],
+    "obras_sem_coordenada": []
+  },
+  "situacao": {
+    "todas_as_obras": {
+      "removidas_por_Removal": 1,
+      "removidas_por_Status": 15,
+      "removidas_por_um_ou_outro": 16,
+      "realocadas_por_Relocation": 1,
+      "transferidas_por_Status": 13,
+      "realocadas_ou_transferidas": 14,
+      "removidas_ou_realocadas_so_pelos_campos": 1,
+      "removidas_realocadas_ou_transferidas_sem_repetir": 29,
+      "furtadas_por_Status": 13
+    },
+    "ids": {
+      "removidas_por_Removal": [
+        271
+      ],
+      "removidas_por_Status": [
+        31,
+        93,
+        108,
+        114,
+        117,
+        171,
+        198,
+        246,
+        299,
+        300,
+        301,
+        302,
+        396,
+        490,
+        499
+      ],
+      "realocadas_por_Relocation": [
+        271
+      ],
+      "transferidas_por_Status": [
+        6,
+        24,
+        45,
+        63,
+        74,
+        119,
+        133,
+        182,
+        358,
+        364,
+        377,
+        378,
+        410
+      ],
+      "furtadas_por_Status": [
+        51,
+        61,
+        65,
+        82,
+        84,
+        85,
+        115,
+        122,
+        185,
+        348,
+        374,
+        383,
+        413
+      ],
+      "sem_Status": [
+        181,
+        191,
+        271,
+        423
+      ]
+    },
+    "realocadas_por_Relocation_com_nova_coordenada": 1,
+    "transferidas_por_Status_com_nova_coordenada": 0,
+    "qualquer_obra_com_nova_coordenada": [
+      {
+        "id": 271,
+        "titulo": "Ao Policial Militar",
+        "latitude": "-22.8422422",
+        "longitude": "-43.2778349",
+        "nova_latitude": "-22.8421743",
+        "nova_longitude": "-43.2778422",
+        "Removal": true,
+        "Relocation": true
+      }
+    ],
+    "obras_com_Movements": 0
+  },
+  "status": [
+    {
+      "valor": "Permanece em espaço público",
+      "quantidade": 452
+    },
+    {
+      "valor": "Removida do espaço público",
+      "quantidade": 14
+    },
+    {
+      "valor": "Furtada",
+      "quantidade": 13
+    },
+    {
+      "valor": "Transferida",
+      "quantidade": 13
+    },
+    {
+      "valor": "Em cessão de uso em espaço público",
+      "quantidade": 7
+    },
+    {
+      "valor": "(campo ausente)",
+      "quantidade": 4
+    },
+    {
+      "valor": "Removido do espaço público",
+      "quantidade": 1
+    }
+  ],
+  "endereco_e_coordenada": {
+    "total": 498,
+    "bairros_diferentes": 57,
+    "quinze_maiores": [
+      {
+        "bairro": "Centro",
+        "obras": 142,
+        "pontos_diferentes": 114,
+        "obras_que_permanecem": 113,
+        "pontos_diferentes_das_que_permanecem": 102
+      },
+      {
+        "bairro": "Lagoa",
+        "obras": 36,
+        "pontos_diferentes": 12,
+        "obras_que_permanecem": 36,
+        "pontos_diferentes_das_que_permanecem": 12
+      },
+      {
+        "bairro": "Glória",
+        "obras": 34,
+        "pontos_diferentes": 29,
+        "obras_que_permanecem": 29,
+        "pontos_diferentes_das_que_permanecem": 25
+      },
+      {
+        "bairro": "Botafogo",
+        "obras": 25,
+        "pontos_diferentes": 21,
+        "obras_que_permanecem": 25,
+        "pontos_diferentes_das_que_permanecem": 21
+      },
+      {
+        "bairro": "Jardim Botânico",
+        "obras": 23,
+        "pontos_diferentes": 5,
+        "obras_que_permanecem": 23,
+        "pontos_diferentes_das_que_permanecem": 5
+      },
+      {
+        "bairro": "Copacabana",
+        "obras": 16,
+        "pontos_diferentes": 15,
+        "obras_que_permanecem": 16,
+        "pontos_diferentes_das_que_permanecem": 15
+      },
+      {
+        "bairro": "Ipanema",
+        "obras": 16,
+        "pontos_diferentes": 14,
+        "obras_que_permanecem": 15,
+        "pontos_diferentes_das_que_permanecem": 13
+      },
+      {
+        "bairro": "Catete",
+        "obras": 15,
+        "pontos_diferentes": 6,
+        "obras_que_permanecem": 15,
+        "pontos_diferentes_das_que_permanecem": 6
+      },
+      {
+        "bairro": "Tijuca",
+        "obras": 15,
+        "pontos_diferentes": 15,
+        "obras_que_permanecem": 15,
+        "pontos_diferentes_das_que_permanecem": 15
+      },
+      {
+        "bairro": "Gávea",
+        "obras": 13,
+        "pontos_diferentes": 9,
+        "obras_que_permanecem": 13,
+        "pontos_diferentes_das_que_permanecem": 9
+      },
+      {
+        "bairro": "São Cristóvão",
+        "obras": 12,
+        "pontos_diferentes": 12,
+        "obras_que_permanecem": 12,
+        "pontos_diferentes_das_que_permanecem": 12
+      },
+      {
+        "bairro": "Urca",
+        "obras": 11,
+        "pontos_diferentes": 9,
+        "obras_que_permanecem": 11,
+        "pontos_diferentes_das_que_permanecem": 9
+      },
+      {
+        "bairro": "Barra da Tijuca",
+        "obras": 9,
+        "pontos_diferentes": 9,
+        "obras_que_permanecem": 9,
+        "pontos_diferentes_das_que_permanecem": 9
+      },
+      {
+        "bairro": "Campo Grande",
+        "obras": 9,
+        "pontos_diferentes": 7,
+        "obras_que_permanecem": 8,
+        "pontos_diferentes_das_que_permanecem": 6
+      },
+      {
+        "bairro": "Leblon",
+        "obras": 9,
+        "pontos_diferentes": 9,
+        "obras_que_permanecem": 8,
+        "pontos_diferentes_das_que_permanecem": 8
+      }
+    ],
+    "obras_sem_endereco": [
+      {
+        "id": 271,
+        "titulo": "Ao Policial Militar",
+        "latitude": "-22.8422422",
+        "longitude": "-43.2778349"
+      },
+      {
+        "id": 348,
+        "titulo": "Arcos das Palmeiras",
+        "bairro": "Campo Grande",
+        "latitude": "-22.907364",
+        "longitude": "-43.5658462",
+        "status": "Furtada"
+      }
+    ],
+    "bairros_escritos_de_mais_de_um_jeito": [
+      [
+        {
+          "bairro": "São Cristóvão",
+          "obras": 12,
+          "com_endereco_e_coordenada_valida": 12
+        },
+        {
+          "bairro": "Sao Cristovao",
+          "obras": 1,
+          "com_endereco_e_coordenada_valida": 1
+        }
+      ]
+    ]
+  },
+  "endereco_de_deposito": {
+    "total": 14,
+    "com_endereco_e_coordenada_valida": 14,
+    "por_bairro": [
+      {
+        "valor": "Centro",
+        "quantidade": 13
+      },
+      {
+        "valor": "Lagoa",
+        "quantidade": 1
+      }
+    ],
+    "por_status": [
+      {
+        "valor": "Removida do espaço público",
+        "quantidade": 12
+      },
+      {
+        "valor": "Furtada",
+        "quantidade": 1
+      },
+      {
+        "valor": "Permanece em espaço público",
+        "quantidade": 1
+      }
+    ],
+    "por_endereco": [
+      {
+        "valor": "Depósito Fundação Parques e Jardins",
+        "quantidade": 14
+      }
+    ],
+    "casos": [
+      {
+        "id": 31,
+        "titulo": "A Sereia",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 93,
+        "titulo": "Outono",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 108,
+        "titulo": "Assis Chateaubriand",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 114,
+        "titulo": "Pequeno Jornaleiro",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 117,
+        "titulo": "Sem Titulo",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 171,
+        "titulo": "A  Juventude, a Cultura e ao Esporte",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 246,
+        "titulo": "Marechal Eurico Gaspar Dutra",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 254,
+        "titulo": "Príncipe dos Bosques",
+        "bairro": "Lagoa",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Permanece em espaço público"
+      },
+      {
+        "id": 299,
+        "titulo": "Formas no Espaço I",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 300,
+        "titulo": "Formas no Espaço II",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 301,
+        "titulo": "Violência",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 302,
+        "titulo": "Mulher",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      },
+      {
+        "id": 374,
+        "titulo": "Escoteiro",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Furtada"
+      },
+      {
+        "id": 396,
+        "titulo": "Chico Xavier",
+        "bairro": "Centro",
+        "latitude": "-22.906689",
+        "longitude": "-43.197172",
+        "status": "Removida do espaço público"
+      }
+    ]
+  },
+  "mesma_coordenada": {
+    "com_Number": {
+      "pontos_repetidos": 36,
+      "obras_nesses_pontos": 148,
+      "pontos_com_mais_de_um_bairro": 3,
+      "grupos": [
+        {
+          "ponto": "-22.9725107,-43.2028513",
+          "quantidade": 25,
+          "bairros": [
+            "Lagoa"
+          ],
+          "ids": [
+            251,
+            252,
+            255,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            268,
+            269,
+            270,
+            283,
+            284,
+            285,
+            286,
+            287,
+            289,
+            290,
+            291,
+            292
+          ]
+        },
+        {
+          "ponto": "-22.968731,-43.2223012",
+          "quantidade": 19,
+          "bairros": [
+            "Jardim Botânico"
+          ],
+          "ids": [
+            220,
+            221,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            278,
+            279,
+            280,
+            281,
+            282
+          ]
+        },
+        {
+          "ponto": "-22.906689,-43.197172",
+          "quantidade": 15,
+          "bairros": [
+            "Centro",
+            "Lagoa",
+            "Botafogo"
+          ],
+          "ids": [
+            31,
+            93,
+            108,
+            114,
+            117,
+            171,
+            246,
+            254,
+            299,
+            300,
+            301,
+            302,
+            312,
+            374,
+            396
+          ]
+        },
+        {
+          "ponto": "-22.9258592,-43.1784094",
+          "quantidade": 10,
+          "bairros": [
+            "Catete"
+          ],
+          "ids": [
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346
+          ]
+        },
+        {
+          "ponto": "-22.9799141,-43.2418108",
+          "quantidade": 5,
+          "bairros": [
+            "Gávea"
+          ],
+          "ids": [
+            206,
+            207,
+            208,
+            209,
+            400
+          ]
+        },
+        {
+          "ponto": "-22.9119411,-43.1751653",
+          "quantidade": 4,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            51,
+            52,
+            53,
+            65
+          ]
+        },
+        {
+          "ponto": "-22.7622363,-43.1071716",
+          "quantidade": 4,
+          "bairros": [
+            "Paquetá"
+          ],
+          "ids": [
+            123,
+            124,
+            128,
+            130
+          ]
+        },
+        {
+          "ponto": "-22.9510716,-43.1938886",
+          "quantidade": 4,
+          "bairros": [
+            "Botafogo"
+          ],
+          "ids": [
+            308,
+            309,
+            310,
+            311
+          ]
+        },
+        {
+          "ponto": "-22.9119106,-43.1750856",
+          "quantidade": 4,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            475,
+            476,
+            477,
+            478
+          ]
+        },
+        {
+          "ponto": "-22.9066858,-43.1880704",
+          "quantidade": 3,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "ponto": "-22.9001765,-43.2807281",
+          "quantidade": 3,
+          "bairros": [
+            "Méier"
+          ],
+          "ids": [
+            183,
+            184,
+            185
+          ]
+        },
+        {
+          "ponto": "-22.9144254,-43.1717319",
+          "quantidade": 3,
+          "bairros": [
+            "Glória"
+          ],
+          "ids": [
+            350,
+            351,
+            375
+          ]
+        },
+        {
+          "ponto": "-22.9206872,-43.1743128",
+          "quantidade": 3,
+          "bairros": [
+            "Glória"
+          ],
+          "ids": [
+            367,
+            368,
+            370
+          ]
+        },
+        {
+          "ponto": "-22.9114573,-43.1757271",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            25,
+            26
+          ]
+        },
+        {
+          "ponto": "-22.90674,-43.182365",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            43,
+            45
+          ]
+        },
+        {
+          "ponto": "-22.9116486,-43.1881644",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            67,
+            77
+          ]
+        },
+        {
+          "ponto": "-22.9137136,-43.1767548",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            71,
+            90
+          ]
+        },
+        {
+          "ponto": "-22.913711,-43.1769561",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            85,
+            89
+          ]
+        },
+        {
+          "ponto": "-22.9132919,-43.1763128",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            88,
+            492
+          ]
+        },
+        {
+          "ponto": "-22.9013886,-43.175858",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            102,
+            103
+          ]
+        },
+        {
+          "ponto": "-22.907748,-43.194313",
+          "quantidade": 2,
+          "bairros": [
+            "Centro",
+            "Tijuca"
+          ],
+          "ids": [
+            106,
+            143
+          ]
+        },
+        {
+          "ponto": "-22.9620366,-43.1780575",
+          "quantidade": 2,
+          "bairros": [
+            "Copacabana"
+          ],
+          "ids": [
+            121,
+            444
+          ]
+        },
+        {
+          "ponto": "-22.7532936,-43.1151116",
+          "quantidade": 2,
+          "bairros": [
+            "Paquetá"
+          ],
+          "ids": [
+            126,
+            129
+          ]
+        },
+        {
+          "ponto": "-22.9626135,-43.2890959",
+          "quantidade": 2,
+          "bairros": [
+            "Alto da Boa Vista"
+          ],
+          "ids": [
+            135,
+            137
+          ]
+        },
+        {
+          "ponto": "-22.8668416,-43.257319",
+          "quantidade": 2,
+          "bairros": [
+            "Bonsucesso"
+          ],
+          "ids": [
+            188,
+            189
+          ]
+        },
+        {
+          "ponto": "-22.9842363,-43.2053417",
+          "quantidade": 2,
+          "bairros": [
+            "Ipanema"
+          ],
+          "ids": [
+            240,
+            241
+          ]
+        },
+        {
+          "ponto": "-22.9846733,-43.1972236",
+          "quantidade": 2,
+          "bairros": [
+            "Ipanema"
+          ],
+          "ids": [
+            247,
+            250
+          ]
+        },
+        {
+          "ponto": "-22.94237,-43.1803717",
+          "quantidade": 2,
+          "bairros": [
+            "Botafogo"
+          ],
+          "ids": [
+            331,
+            332
+          ]
+        },
+        {
+          "ponto": "-22.916683,-43.1758761",
+          "quantidade": 2,
+          "bairros": [
+            "Glória"
+          ],
+          "ids": [
+            360,
+            365
+          ]
+        },
+        {
+          "ponto": "-22.9535532,-43.1968612",
+          "quantidade": 2,
+          "bairros": [
+            "Humaitá",
+            "Leme"
+          ],
+          "ids": [
+            387,
+            388
+          ]
+        },
+        {
+          "ponto": "-22.9028566,-43.5590348",
+          "quantidade": 2,
+          "bairros": [
+            "Campo Grande"
+          ],
+          "ids": [
+            403,
+            404
+          ]
+        },
+        {
+          "ponto": "-22.9025031,-43.5600507",
+          "quantidade": 2,
+          "bairros": [
+            "Campo Grande"
+          ],
+          "ids": [
+            405,
+            406
+          ]
+        },
+        {
+          "ponto": "-22.954543,-43.1653888",
+          "quantidade": 2,
+          "bairros": [
+            "Urca"
+          ],
+          "ids": [
+            426,
+            428
+          ]
+        },
+        {
+          "ponto": "-22.9555294,-43.1655727",
+          "quantidade": 2,
+          "bairros": [
+            "Urca"
+          ],
+          "ids": [
+            427,
+            429
+          ]
+        },
+        {
+          "ponto": "-22.9623683,-43.1653128",
+          "quantidade": 2,
+          "bairros": [
+            "Leme"
+          ],
+          "ids": [
+            452,
+            500
+          ]
+        },
+        {
+          "ponto": "-22.9099245,-43.1763903",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            473,
+            474
+          ]
+        }
+      ]
+    },
+    "com_parseFloat": {
+      "pontos_repetidos": 37,
+      "obras_nesses_pontos": 150,
+      "pontos_com_mais_de_um_bairro": 3,
+      "grupos": [
+        {
+          "ponto": "-22.9725107,-43.2028513",
+          "quantidade": 25,
+          "bairros": [
+            "Lagoa"
+          ],
+          "ids": [
+            251,
+            252,
+            255,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            268,
+            269,
+            270,
+            283,
+            284,
+            285,
+            286,
+            287,
+            289,
+            290,
+            291,
+            292
+          ]
+        },
+        {
+          "ponto": "-22.968731,-43.2223012",
+          "quantidade": 19,
+          "bairros": [
+            "Jardim Botânico"
+          ],
+          "ids": [
+            220,
+            221,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            278,
+            279,
+            280,
+            281,
+            282
+          ]
+        },
+        {
+          "ponto": "-22.906689,-43.197172",
+          "quantidade": 15,
+          "bairros": [
+            "Centro",
+            "Lagoa",
+            "Botafogo"
+          ],
+          "ids": [
+            31,
+            93,
+            108,
+            114,
+            117,
+            171,
+            246,
+            254,
+            299,
+            300,
+            301,
+            302,
+            312,
+            374,
+            396
+          ]
+        },
+        {
+          "ponto": "-22.9258592,-43.1784094",
+          "quantidade": 10,
+          "bairros": [
+            "Catete"
+          ],
+          "ids": [
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346
+          ]
+        },
+        {
+          "ponto": "-22.9799141,-43.2418108",
+          "quantidade": 5,
+          "bairros": [
+            "Gávea"
+          ],
+          "ids": [
+            206,
+            207,
+            208,
+            209,
+            400
+          ]
+        },
+        {
+          "ponto": "-22.9119411,-43.1751653",
+          "quantidade": 4,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            51,
+            52,
+            53,
+            65
+          ]
+        },
+        {
+          "ponto": "-22.7622363,-43.1071716",
+          "quantidade": 4,
+          "bairros": [
+            "Paquetá"
+          ],
+          "ids": [
+            123,
+            124,
+            128,
+            130
+          ]
+        },
+        {
+          "ponto": "-22.9510716,-43.1938886",
+          "quantidade": 4,
+          "bairros": [
+            "Botafogo"
+          ],
+          "ids": [
+            308,
+            309,
+            310,
+            311
+          ]
+        },
+        {
+          "ponto": "-22.9119106,-43.1750856",
+          "quantidade": 4,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            475,
+            476,
+            477,
+            478
+          ]
+        },
+        {
+          "ponto": "-22.9066858,-43.1880704",
+          "quantidade": 3,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "ponto": "-22.9001765,-43.2807281",
+          "quantidade": 3,
+          "bairros": [
+            "Méier"
+          ],
+          "ids": [
+            183,
+            184,
+            185
+          ]
+        },
+        {
+          "ponto": "-22.9144254,-43.1717319",
+          "quantidade": 3,
+          "bairros": [
+            "Glória"
+          ],
+          "ids": [
+            350,
+            351,
+            375
+          ]
+        },
+        {
+          "ponto": "-22.9206872,-43.1743128",
+          "quantidade": 3,
+          "bairros": [
+            "Glória"
+          ],
+          "ids": [
+            367,
+            368,
+            370
+          ]
+        },
+        {
+          "ponto": "-22.9114573,-43.1757271",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            25,
+            26
+          ]
+        },
+        {
+          "ponto": "-22.90674,-43.182365",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            43,
+            45
+          ]
+        },
+        {
+          "ponto": "-22.9116486,-43.1881644",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            67,
+            77
+          ]
+        },
+        {
+          "ponto": "-22.9137136,-43.1767548",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            71,
+            90
+          ]
+        },
+        {
+          "ponto": "-22.913711,-43.1769561",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            85,
+            89
+          ]
+        },
+        {
+          "ponto": "-22.9132919,-43.1763128",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            88,
+            492
+          ]
+        },
+        {
+          "ponto": "-22.9013886,-43.175858",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            102,
+            103
+          ]
+        },
+        {
+          "ponto": "-22.907748,-43.194313",
+          "quantidade": 2,
+          "bairros": [
+            "Centro",
+            "Tijuca"
+          ],
+          "ids": [
+            106,
+            143
+          ]
+        },
+        {
+          "ponto": "-22.9620366,-43.1780575",
+          "quantidade": 2,
+          "bairros": [
+            "Copacabana"
+          ],
+          "ids": [
+            121,
+            444
+          ]
+        },
+        {
+          "ponto": "-22.7532936,-43.1151116",
+          "quantidade": 2,
+          "bairros": [
+            "Paquetá"
+          ],
+          "ids": [
+            126,
+            129
+          ]
+        },
+        {
+          "ponto": "-22.9626135,-43.2890959",
+          "quantidade": 2,
+          "bairros": [
+            "Alto da Boa Vista"
+          ],
+          "ids": [
+            135,
+            137
+          ]
+        },
+        {
+          "ponto": "-22.8668416,-43.257319",
+          "quantidade": 2,
+          "bairros": [
+            "Bonsucesso"
+          ],
+          "ids": [
+            188,
+            189
+          ]
+        },
+        {
+          "ponto": "-22.9842363,-43.2053417",
+          "quantidade": 2,
+          "bairros": [
+            "Ipanema"
+          ],
+          "ids": [
+            240,
+            241
+          ]
+        },
+        {
+          "ponto": "-22.9846733,-43.1972236",
+          "quantidade": 2,
+          "bairros": [
+            "Ipanema"
+          ],
+          "ids": [
+            247,
+            250
+          ]
+        },
+        {
+          "ponto": "-22.94237,-43.1803717",
+          "quantidade": 2,
+          "bairros": [
+            "Botafogo"
+          ],
+          "ids": [
+            331,
+            332
+          ]
+        },
+        {
+          "ponto": "-22.916358,-43.177946",
+          "quantidade": 2,
+          "bairros": [
+            "Glória"
+          ],
+          "ids": [
+            358,
+            364
+          ]
+        },
+        {
+          "ponto": "-22.916683,-43.1758761",
+          "quantidade": 2,
+          "bairros": [
+            "Glória"
+          ],
+          "ids": [
+            360,
+            365
+          ]
+        },
+        {
+          "ponto": "-22.9535532,-43.1968612",
+          "quantidade": 2,
+          "bairros": [
+            "Humaitá",
+            "Leme"
+          ],
+          "ids": [
+            387,
+            388
+          ]
+        },
+        {
+          "ponto": "-22.9028566,-43.5590348",
+          "quantidade": 2,
+          "bairros": [
+            "Campo Grande"
+          ],
+          "ids": [
+            403,
+            404
+          ]
+        },
+        {
+          "ponto": "-22.9025031,-43.5600507",
+          "quantidade": 2,
+          "bairros": [
+            "Campo Grande"
+          ],
+          "ids": [
+            405,
+            406
+          ]
+        },
+        {
+          "ponto": "-22.954543,-43.1653888",
+          "quantidade": 2,
+          "bairros": [
+            "Urca"
+          ],
+          "ids": [
+            426,
+            428
+          ]
+        },
+        {
+          "ponto": "-22.9555294,-43.1655727",
+          "quantidade": 2,
+          "bairros": [
+            "Urca"
+          ],
+          "ids": [
+            427,
+            429
+          ]
+        },
+        {
+          "ponto": "-22.9623683,-43.1653128",
+          "quantidade": 2,
+          "bairros": [
+            "Leme"
+          ],
+          "ids": [
+            452,
+            500
+          ]
+        },
+        {
+          "ponto": "-22.9099245,-43.1763903",
+          "quantidade": 2,
+          "bairros": [
+            "Centro"
+          ],
+          "ids": [
+            473,
+            474
+          ]
+        }
+      ]
+    }
+  },
+  "mapa": {
+    "marcadores_pela_regra": 504,
+    "obras_diferentes_nos_marcadores": 504,
+    "marcadores_que_viram_numero_com_parseFloat": 504,
+    "marcadores_dentro_da_caixa_do_rio_com_parseFloat": 502,
+    "marcadores_que_nao_viram_numero": [],
+    "situacao_de_todos_os_marcadores": {
+      "removidas_por_Removal": 1,
+      "removidas_por_Status": 15,
+      "removidas_por_um_ou_outro": 16,
+      "realocadas_por_Relocation": 1,
+      "transferidas_por_Status": 13,
+      "realocadas_ou_transferidas": 14,
+      "removidas_ou_realocadas_so_pelos_campos": 1,
+      "removidas_realocadas_ou_transferidas_sem_repetir": 29,
+      "furtadas_por_Status": 13
+    },
+    "situacao_dos_que_viram_numero": {
+      "removidas_por_Removal": 1,
+      "removidas_por_Status": 15,
+      "removidas_por_um_ou_outro": 16,
+      "realocadas_por_Relocation": 1,
+      "transferidas_por_Status": 13,
+      "realocadas_ou_transferidas": 14,
+      "removidas_ou_realocadas_so_pelos_campos": 1,
+      "removidas_realocadas_ou_transferidas_sem_repetir": 29,
+      "furtadas_por_Status": 13
+    }
+  }
+}
