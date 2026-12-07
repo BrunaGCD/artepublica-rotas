@@ -54,6 +54,16 @@ describe("senha de administrador", () => {
     assert.deepEqual(writes, ["create 1", "update 1"]);
   });
 
+  test("a conferência da senha responde ok com a senha certa e 401 sem ela ou com a errada", async () => {
+    const { app, writes } = buildApp();
+    const rightPassword = await send(app, "POST", "/assembly/check-password", undefined, adminPassword);
+    assert.equal(rightPassword.status, 200);
+    assert.deepEqual(await rightPassword.json(), { ok: true });
+    assert.equal((await send(app, "POST", "/assembly/check-password", undefined, "senha-errada")).status, 401);
+    assert.equal((await send(app, "POST", "/assembly/check-password")).status, 401);
+    assert.deepEqual(writes, []);                                        // conferir a senha não grava nada
+  });
+
   test("usar e ver roteiros não pede senha", async () => {
     const { app } = buildApp();
     await send(app, "POST", "/routes", manualRoute, adminPassword);

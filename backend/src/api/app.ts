@@ -118,6 +118,13 @@ export function createApp({ database, callGoogle, adminPassword, siteOrigin }: A
   });
 
   // ----------------------------------------------------------------------------------------------------
+  //                         CONFERÊNCIA DA SENHA ANTES DE ABRIR A MONTAGEM
+  // ----------------------------------------------------------------------------------------------------
+  app.post("/assembly/check-password", (context) => {
+    return context.json({ ok: true });                                   // só chega aqui com a senha certa
+  });
+
+  // ----------------------------------------------------------------------------------------------------
   //                            PRÉVIAS E COMPARAÇÃO (MONTAGEM, NADA É GUARDADO)
   // ----------------------------------------------------------------------------------------------------
   app.post("/assembly/manual-preview", async (context) => {
