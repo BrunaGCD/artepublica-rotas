@@ -3,3 +3,6 @@ node_modules/
 # chaves, senhas e configuracao local
 .env*
 !.env.example
+
+# roteiros guardados pelo backend, só neste computador
+data/

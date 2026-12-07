@@ -6,9 +6,8 @@
 // dos dois roteiros com uma posição inventada (2). Para antes de passar de 15 pedidos.
 // O resumo não tem a chave e fica fora do repositório. O contador é o mesmo entre execuções.
 import fs from "node:fs";                                                // contador e resumo
-import pg from "pg";                                                     // banco de teste
 import { createApp } from "../src/api/app.ts";
-import { createDatabase } from "../src/database/database.ts";
+import { createFileDatabase, defaultRoutesFile, readArtworksFromSite, siteFolder } from "../src/database/database.ts";
 import { createGoogleCaller } from "../src/route_planning/google_caller.ts";
 import type { CallGoogle, PlannedRoute } from "../src/route_planning/types.ts";
 
@@ -29,8 +28,8 @@ const countedGoogle: CallGoogle = async (request, fieldMask) => {
   return realGoogle(request, fieldMask);
 };
 
-const pool = new pg.Pool();
-const database = createDatabase(pool);
+const routesFile = process.env.ROUTES_FILE ?? defaultRoutesFile;         // padrão: backend/data/routes.json
+const database = createFileDatabase(routesFile, readArtworksFromSite(siteFolder));
 const app = createApp({ database, callGoogle: countedGoogle, adminPassword, siteOrigin: "http://localhost:8081" });
 
 async function send(method: string, path: string, body: unknown, withPassword: boolean) {
@@ -85,7 +84,6 @@ summary.uso_do_manual = { http: manualUse.status, erro: manualUse.answer.error ?
 const unorderedUse = await send("POST", `/routes/${unorderedRouteId}/use`, { travelMode: "BICYCLE", userPosition }, false);
 summary.uso_do_sem_ordem = { http: unorderedUse.status, erro: unorderedUse.answer.error ?? null, ...(unorderedUse.answer.plannedRoute ? describeRoute(unorderedUse.answer.plannedRoute) : {}) };
 
-await pool.end();
 summary.pedidos_ao_google_no_contador = Number(fs.readFileSync(counterFile, "utf8"));
 
 const output = JSON.stringify(summary, null, 2);

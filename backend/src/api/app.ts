@@ -1,7 +1,7 @@
 // ====================================================================================================
 //                         ENDEREÇOS DO BACKEND DE ROTEIROS, EM HONO
 // ====================================================================================================
-// O banco e a função que chama o Google vêm de fora, para os testes trocarem pelos falsos.
+// Os dados guardados e a função que chama o Google vêm de fora, para os testes trocarem pelos falsos.
 import { Hono, type Context } from "hono";                               // organiza os endereços e lê os pedidos
 import { cors } from "hono/cors";                                        // autoriza só o site a ler as respostas
 import type { Artwork, Database } from "../database/database.ts";
@@ -53,7 +53,7 @@ async function loadArtworksInOrder(database: Database, artworkIds: number[]) {
   const foundArtworks = await database.findArtworks(artworkIds);
   const artworksById = new Map(foundArtworks.map((artwork) => [artwork.id, artwork]));
   const missingIds = artworkIds.filter((id) => !artworksById.has(id));
-  if (missingIds.length > 0) throw new InvalidRequestError(`Obras que não existem no banco: ${missingIds.join(", ")}.`);
+  if (missingIds.length > 0) throw new InvalidRequestError(`Obras que não existem nos dados do site: ${missingIds.join(", ")}.`);
   return artworkIds.map((id) => artworksById.get(id) as Artwork);
 }
 

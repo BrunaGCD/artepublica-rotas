@@ -2,7 +2,7 @@
 //                     REGRAS QUE DIZEM SE UMA OBRA PODE ENTRAR NUM NOVO ROTEIRO
 // ====================================================================================================
 // As regras são as da tabela do ADR 003. Nenhuma corrige ou apaga uma obra: bloquear é marcar
-// route_eligible como falso e guardar o motivo.
+// routeEligible como falso e guardar o motivo.
 
 export type HeritageRecord = {                                           // só os campos do acervo que as regras usam
   ID: number;
@@ -15,7 +15,7 @@ export type HeritageRecord = {                                           // só 
   Relocation?: boolean;
 };
 
-export type ClassifiedArtwork = {                                        // uma linha da tabela artworks
+export type ClassifiedArtwork = {                                        // uma obra depois das regras
   id: number;
   title: string | null;
   address: string | null;
@@ -34,7 +34,7 @@ const stolenStatus = "Furtada";
 const lendingStatus = "Em cessão de uso em espaço público";              // bloqueada até saber o que significa
 const statusesWithOwnRule = [remainsStatus, ...removedStatuses, transferredStatus, stolenStatus, lendingStatus];   // Status que já têm regra própria
 
-export const blockReasons = {                                            // textos guardados em block_reasons
+export const blockReasons = {                                            // textos que vão em blockReasons
   invalidCoordinate: "coordenada inválida",
   removed: "removida",
   transferred: "transferida ou realocada",
@@ -71,7 +71,7 @@ export function isInStorage(heritage: HeritageRecord) {
   return /dep[oó]sito/i.test(heritage.Address ?? "");                    // o endereço diz que a obra está num depósito
 }
 
-function pointKey(latitude: number, longitude: number) {
+export function pointKey(latitude: number, longitude: number) {
   return `${latitude},${longitude}`;                                     // compara os números exatos, sem arredondar
 }
 

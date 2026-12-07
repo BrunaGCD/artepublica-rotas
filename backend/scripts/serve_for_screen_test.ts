@@ -6,12 +6,13 @@
 //   node --env-file=.env scripts/serve_for_screen_test.ts google_error           Google falso que sempre falha
 //   node --env-file=.env scripts/serve_for_screen_test.ts real "<contador>" 20   Google real, até 20 pedidos
 // O Google falso devolve linhas retas e números inventados, só para ver a tela funcionando sem gastar
-// pedidos. O banco é o de verdade, do Docker, então os roteiros guardados aqui ficam guardados.
+// pedidos. Os roteiros ficam no mesmo arquivo do npm start (ou no ROUTES_FILE), então os roteiros guardados
+// aqui ficam guardados.
 import fs from "node:fs";                                                // contador dos pedidos reais
+import path from "node:path";                                            // caminho do arquivo dos roteiros
 import { serve } from "@hono/node-server";                               // põe o Hono para ouvir uma porta no Node.js
-import pg from "pg";                                                     // liga o código ao PostgreSQL
 import { createApp } from "../src/api/app.ts";
-import { createDatabase } from "../src/database/database.ts";
+import { createFileDatabase, defaultRoutesFile, readArtworksFromSite, siteFolder } from "../src/database/database.ts";
 import { createGoogleCaller } from "../src/route_planning/google_caller.ts";
 import { GoogleRoutesError, type CallGoogle, type GoogleFailureKind, type GoogleLeg, type GoogleRouteRequest, type Position } from "../src/route_planning/types.ts";
 
@@ -19,6 +20,7 @@ const [googleChoice, counterFile, maximumText] = process.argv.slice(2);
 const adminPassword = process.env.ADMIN_PASSWORD ?? "";
 const siteOrigin = process.env.SITE_ORIGIN ?? "http://localhost:8081";   // endereço do site do Expo na web
 const port = Number(process.env.PORT ?? 8787);
+const routesFile = path.resolve(process.env.ROUTES_FILE ?? defaultRoutesFile);   // padrão: backend/data/routes.json
 const failureKinds: GoogleFailureKind[] = ["google_error", "google_daily_limit", "google_feature_refused"];
 
 if (adminPassword.trim() === "") throw new Error("Falta ADMIN_PASSWORD no backend/.env.");   // só o nome, nunca o valor
@@ -113,10 +115,11 @@ function chooseGoogle(): CallGoogle {
 }
 
 const callGoogle = chooseGoogle();
-const pool = new pg.Pool();                                              // usa as variáveis PG* do .env
-const app = createApp({ database: createDatabase(pool), callGoogle, adminPassword, siteOrigin });
+const database = createFileDatabase(routesFile, readArtworksFromSite(siteFolder));   // para aqui se um roteiro cita obra que sumiu
+const app = createApp({ database, callGoogle, adminPassword, siteOrigin });
 
 serve({ fetch: app.fetch, port, hostname: "127.0.0.1" }, (address) => {  // só este computador acessa
   console.log(`Backend de teste da tela em http://127.0.0.1:${address.port}, com o Google: ${googleChoice}`);
+  console.log(`Roteiros guardados em ${routesFile}`);
   if (googleChoice === "fake") console.log("Google FALSO: os traçados são linhas retas e os números são inventados.");
 });

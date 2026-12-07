@@ -8,21 +8,15 @@
   },
   "scripts": {
     "start": "node --env-file=.env src/server.ts",
-    "db:up": "docker compose up -d",
-    "db:create": "node --env-file=.env src/database/create_tables.ts",
-    "import": "node --env-file=.env src/import/import_artworks.ts",
     "test": "node --test \"test/unit/**/*.test.ts\"",
-    "test:integration": "node --env-file=.env --test \"test/integration/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",
-    "hono": "4.13.23",
-    "pg": "8.23.1"
+    "hono": "4.13.23"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
-    "@types/pg": "8.23.1",
     "typescript": "6.0.3"
   }
 }
