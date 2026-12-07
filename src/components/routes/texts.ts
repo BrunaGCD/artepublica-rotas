@@ -13,6 +13,13 @@ export type ChoiceOption<Value extends string> = { value: Value; label: string; 
 
 export const travelModeNames: Record<TravelMode, string> = { WALK: 'A pé', BICYCLE: 'Bicicleta', DRIVE: 'Carro' };
 
+// O modo no meio de uma frase, como em "a ordem otimizada de bicicleta".
+export const travelModePhrases: Record<TravelMode, string> = {
+  WALK: 'a pé',
+  BICYCLE: 'de bicicleta',
+  DRIVE: 'de carro',
+};
+
 export const travelModeIcons: Record<TravelMode, IconName> = {
   WALK: 'directions-walk',
   BICYCLE: 'directions-bike',

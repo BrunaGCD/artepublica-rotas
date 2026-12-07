@@ -23,6 +23,7 @@ import {
   travelModeIcons,
   travelModeNames,
   travelModeOptions,
+  travelModePhrases,
   WarningList,
 } from '@components';
 import {
@@ -87,6 +88,7 @@ function RouteAssembly(): JSX.Element {
     optimizedOrders: Record<TravelMode, PlannedRoute>;
     warnings: RouteWarning[];
   } | null>(null);
+  const [optimizedModeOnMap, setOptimizedModeOnMap] = useState<TravelMode | null>(null); // null: o mapa mostra a prévia
 
   const [loadingText, setLoadingText] = useState<string | null>(null);
   const [message, setMessage] = useState<{ kind: 'error' | 'success'; text: string; place: MessagePlace } | null>(null);
@@ -140,6 +142,7 @@ function RouteAssembly(): JSX.Element {
     setSelectedIds(newSelectedIds);
     setPreview(null); // a prévia só sai quando a pessoa clica de novo
     setComparison(null);
+    setOptimizedModeOnMap(null);
     setMessage(null);
   }
 
@@ -202,6 +205,8 @@ function RouteAssembly(): JSX.Element {
   }
 
   function requestPreview() {
+    setOptimizedModeOnMap(null); // o mapa volta para a ordem montada
+    if (preview) return; // a prévia deste modo e destas obras já existe, então não precisa pedir de novo
     runAssemblyRequest('preview', 'Calculando a prévia...', async () => {
       const answer =
         orderMethod === 'manual'
@@ -210,6 +215,16 @@ function RouteAssembly(): JSX.Element {
       setPreview(answer);
     });
   }
+
+  // O mapa mostra a prévia da ordem montada ou, depois de clicar num cartão da comparação, a ordem otimizada daquele
+  // modo, que já veio na resposta da comparação e não gasta pedidos.
+  const shownOnMap =
+    optimizedModeOnMap && comparison
+      ? {
+          plannedRoute: comparison.optimizedOrders[optimizedModeOnMap],
+          warnings: optimizedModeOnMap === 'DRIVE' ? [] : [{ code: 'beta_walk_bicycle' }], // o Google exige o aviso a pé e de bicicleta
+        }
+      : preview;
 
   function requestComparison() {
     runAssemblyRequest('preview', 'Calculando a ordem otimizada nos três modos...', async () => {
@@ -441,12 +456,19 @@ function RouteAssembly(): JSX.Element {
             {loadingText && <MessageBox kind='info' text={loadingText} />}
             {message?.place === 'preview' && <MessageBox kind={message.kind} text={message.text} />}
 
-            {preview && (
-              <PlannedRouteDetails
-                plannedRoute={preview.plannedRoute}
-                warnings={preview.warnings}
-                artworksById={artworksById}
-              />
+            {shownOnMap && (
+              <>
+                {optimizedModeOnMap && (
+                  <Text style={styles.small}>
+                    {`No mapa: a ordem otimizada ${travelModePhrases[optimizedModeOnMap]}. Para voltar à sua ordem, clique em "Ver traçado".`}
+                  </Text>
+                )}
+                <PlannedRouteDetails
+                  plannedRoute={shownOnMap.plannedRoute}
+                  warnings={shownOnMap.warnings}
+                  artworksById={artworksById}
+                />
+              </>
             )}
 
             {comparison && orderMethod === 'manual' && (
@@ -457,7 +479,14 @@ function RouteAssembly(): JSX.Element {
                   {travelModeOptions.map(({ value: travelMode }) => {
                     const optimized = comparison.optimizedOrders[travelMode];
                     return (
-                      <View key={travelMode} style={styles.comparisonCard}>
+                      <Pressable
+                        key={travelMode}
+                        onPress={() => setOptimizedModeOnMap(travelMode)}
+                        style={({ pressed }) => [
+                          styles.comparisonCard,
+                          (pressed || optimizedModeOnMap === travelMode) && styles.comparisonCardOnMap,
+                        ]}
+                      >
                         <View style={styles.buttonRow}>
                           <MaterialIcons name={travelModeIcons[travelMode]} size={22} color={magenta} />
                           <Text style={styles.cardTitle}>{travelModeNames[travelMode]}</Text>
@@ -468,7 +497,13 @@ function RouteAssembly(): JSX.Element {
                         {optimized.artworkOrder.map((artworkId, index) => (
                           <Text key={artworkId} style={styles.small}>{`${index + 1}. ${nameOf(artworkId)}`}</Text>
                         ))}
-                      </View>
+                        <View style={styles.buttonRow}>
+                          <MaterialIcons name='map' size={18} color={magenta} />
+                          <Text style={styles.cardLink}>
+                            {optimizedModeOnMap === travelMode ? 'No mapa' : 'Ver no mapa'}
+                          </Text>
+                        </View>
+                      </Pressable>
                     );
                   })}
                 </View>
@@ -616,6 +651,14 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 12,
     gap: 4,
+  },
+  comparisonCardOnMap: {
+    backgroundColor: rosa,
+    borderWidth: 2,
+  },
+  cardLink: {
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
   cardTitle: {
     fontWeight: '700',
