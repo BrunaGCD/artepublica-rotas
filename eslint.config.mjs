@@ -27,6 +27,7 @@ const config = tseslint.config(
       'expo-env.d.ts',
       'metro.config.js',
       'backend/',
+      'docs/',
     ],
   },
   {
